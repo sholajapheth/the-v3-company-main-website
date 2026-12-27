@@ -1,7 +1,8 @@
 # The V3 Company website
 
 The marketing site for the January challenge: three minutes a day on how you speak, sound and
-show up. It is a single landing page. Sign-up, sign-in and the daily streaks live in a separate app.
+show up. It is a single page at `/challenge`, and `/`
+temporarily redirects there. Sign-up, sign-in and the daily streaks live in a separate app.
 
 Built with Next.js 16, React 19, Tailwind CSS 4 and TypeScript.
 
@@ -40,10 +41,10 @@ start the app first so that it takes port 3000.
 
 | Path | Contents |
 |---|---|
-| `app/` | The page, layout, global styles and favicon |
+| `app/` | The challenge page, layout, global styles and favicon |
 | `components/ui/` | Shared pieces of the page |
 | `lib/` | Links to the streaks app |
-| `public/brand/` | Logo and founder images ([notes](public/brand/README.md)) |
+| `public/brand/` | Logo and founder images ([notes](docs/brand.md)) |
 | `public/fonts/` | The Switzer font |
 
 ## Deploying

@@ -1,5 +1,7 @@
 # Brand assets
 
+Notes on the images in `public/brand/`.
+
 - `logo-wordmark-header.png`: **generated** from the light logo export (background removed, black
   parts turned white, tagline trimmed). Replace with a real dark-background export.
 - `founder.jpg`: studio photo of Winfrey Agbelese.
