@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // For now the challenge is the only page. Temporary, so that "/" can become a home page later.
+  redirects: async () => [{ source: "/", destination: "/challenge", permanent: false }],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

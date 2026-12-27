@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The V3 Company website
 
-## Getting Started
+The marketing site for the January challenge: three minutes a day on how you speak, sound and
+show up. It is a single page at `/challenge`, and `/`
+temporarily redirects there. Sign-up, sign-in and the daily streaks live in a separate app.
 
-First, run the development server:
+Built with Next.js 16, React 19, Tailwind CSS 4 and TypeScript.
+
+## Getting started
+
+You need Node.js 20.9 or later and pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open the address that `pnpm dev` prints.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | What it is |
+|---|---|
+| `NEXT_PUBLIC_APP_URL` | Address of the streaks app, without a trailing slash |
 
-## Learn More
+The Start and Sign in buttons link to `/sign-up` and `/sign-in` at that address. The example value
+is `http://localhost:3000`, which is also the default port for this site. To run both locally,
+start the app first so that it takes port 3000.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Make a production build |
+| `pnpm start` | Serve the production build |
+| `pnpm lint` | Run ESLint |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project layout
 
-## Deploy on Vercel
+| Path | Contents |
+|---|---|
+| `app/` | The challenge page, layout, global styles and favicon |
+| `components/ui/` | Shared pieces of the page |
+| `lib/` | Links to the streaks app |
+| `public/brand/` | Logo and founder images ([notes](docs/brand.md)) |
+| `public/fonts/` | The Switzer font |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploying
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `NEXT_PUBLIC_APP_URL` in the hosting project before building. The value is fixed at build
+time, so rebuild after changing it. Without it, Start and Sign in lead to missing pages.
+
+## Design and copy
+
+Read [DESIGN.md](DESIGN.md) before changing how the site looks or reads. In particular, say
+"3 minutes a day", never "3 videos a day".
