@@ -9,14 +9,14 @@ const faceBase =
 
 const variants = {
   /** The accent colour means "tap here" — use it for the one main action on a screen. */
-  primary: "bg-accent text-background",
-  /** Secondary actions, on dark backgrounds. */
-  light: "bg-white text-background",
+  primary: "bg-accent text-(--on-accent)",
+  /** Secondary actions: white on dark, near-black on light. */
+  light: "bg-(--key) text-(--key-text)",
 };
 
 const edges = {
   primary: "[--edge:#a9481a]",
-  light: "[--edge:#a3a3a3]",
+  light: "[--edge:var(--key-edge)]",
 };
 
 const sizes = {
