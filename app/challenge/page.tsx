@@ -7,6 +7,7 @@ import { Marquee } from "@/components/ui/marquee";
 import { SiteHeader } from "@/components/ui/site-header";
 import { Sticker, stickerIcons } from "@/components/ui/sticker";
 import { StepList } from "@/components/ui/step-list";
+import { TapedPrint } from "@/components/ui/taped-print";
 import { PillarBands } from "@/components/ui/pillar-bands";
 import { Scribble } from "@/components/ui/scribble";
 import { signUpUrl } from "@/lib/app-url";
@@ -186,23 +187,11 @@ export default function ChallengePage() {
       <div data-theme="dark" className="relative bg-[#0a0a0a]">
       <Arc className="fill-[#0a0a0a]" />
       <section className={`${section} py-24! lg:py-32!`}>
-        <figure className="mx-auto grid max-w-[82rem] gap-y-10 lg:grid-cols-[1fr_2.5fr] lg:gap-x-12">
-          <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
-            <figcaption className="text-center lg:text-left">
-              <div className="relative mx-auto size-28 overflow-hidden rounded-full lg:mx-0">
-                <Image
-                  src="/brand/founder.jpg"
-                  alt="Winfrey Agbelese, founder of The V3 Company"
-                  fill
-                  sizes="7rem"
-                  className="object-cover object-[center_20%] grayscale"
-                />
-              </div>
-              <p className="mt-4 font-semibold">Winfrey Agbelese</p>
-              <p className="text-sm text-muted">Founder</p>
-            </figcaption>
+        <figure className="mx-auto grid max-w-[82rem] gap-y-10 lg:grid-cols-[1fr_2.5fr] lg:gap-x-28">
+          <div className="flex flex-col items-center gap-6">
+            <TapedPrint />
             <div aria-hidden className="flex flex-col items-center text-accent lg:block">
-              <p className="-rotate-6 whitespace-nowrap font-serif text-3xl italic">Why V3?</p>
+              <p className="-rotate-6 whitespace-nowrap font-hand text-4xl">Why V3?</p>
               <svg viewBox="0 0 48 48" className="mt-2 size-12 fill-none lg:ml-auto stroke-current" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 {/* Points down at the quote when stacked, and across to it on desktop. */}
                 <path className="lg:hidden" d="M21 4C35 14 35 29 24 43M33 40l-9 3-1-10" />
@@ -211,7 +200,7 @@ export default function ChallengePage() {
             </div>
           </div>
 
-          <div>
+          <div className="lg:pt-24">
             <blockquote className="text-balance text-center lg:text-left text-[2.5rem] font-medium leading-[1.1] tracking-[-0.04em] sm:text-6xl sm:leading-[1.1] lg:text-7xl lg:leading-[1.1]">
               Communicate with power, purpose &amp; precision.
             </blockquote>
@@ -219,7 +208,7 @@ export default function ChallengePage() {
               {philosophy.map((value) => (
                 <div key={value.name} className="grid gap-3 border-t border-border py-8 first:border-t-0 sm:grid-cols-2 sm:gap-8 lg:pb-16">
                   <dt className="text-2xl font-medium tracking-[-0.02em]">{value.name}</dt>
-                  <dd className="max-w-[40ch] text-muted">{value.body}</dd>
+                  <dd className="max-w-[40ch] text-muted lg:text-2xl lg:leading-snug">{value.body}</dd>
                 </div>
               ))}
             </dl>
