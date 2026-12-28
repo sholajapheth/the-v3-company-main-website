@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
 /* Token reference and usage rules: DESIGN.md */
-:root {
+/* Dark is the default. The challenge page is light, with dark parts inside it. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
   --background: #181818;
   --surface: #222222;
   --foreground: #f4f2ef;
@@ -12,6 +15,31 @@
   --verbal: #8ab8ff;
   --vocal: #bfa3ff;
   --visual: #6fd3b3;
+  /* The secondary button, the date badge, and text on orange. */
+  --key: #ffffff;
+  --key-text: #181818;
+  --key-edge: #a3a3a3;
+  --chip: #2e2e2e;
+  --on-accent: #181818;
+}
+
+/*
+ * The root follows a light page so the scrollbar and overscroll match. The
+ * `display: none` test skips a page that Next.js keeps hidden after navigating away.
+ */
+[data-theme="light"],
+:root:has([data-theme="light"]:not([style*="display: none"])) {
+  color-scheme: light;
+  --background: #f4f1ed;
+  --surface: #f9f7f5;
+  --foreground: #1a1918;
+  --muted: #5f5c57;
+  --border: #d9d1c9;
+  --chip: #ffffff;
+}
+
+[data-theme] {
+  color: var(--foreground);
 }
 
 @theme inline {
@@ -49,8 +77,8 @@
  * ::-webkit- rules if they are set, so they are only given to Firefox.
  */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--background);

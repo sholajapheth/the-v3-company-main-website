@@ -1,5 +1,5 @@
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Lora, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -27,6 +27,8 @@ export const metadata: Metadata = {
   description:
     "A daily communication challenge from The V3 Company. Build a streak, strengthen how you speak, sound and present.",
 };
+
+export const viewport: Viewport = { themeColor: "#f4f1ed" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

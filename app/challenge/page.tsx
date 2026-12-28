@@ -81,7 +81,7 @@ function Arc({ className }: { className: string }) {
 
 export default function ChallengePage() {
   return (
-    <div className="flex flex-1 flex-col">
+    <div data-theme="light" className="flex flex-1 flex-col">
       <SiteHeader />
       <FloatingSignIn />
 
@@ -190,8 +190,8 @@ export default function ChallengePage() {
         </div>
       </section>
 
-      {/* The founder and her line. Everything from here down is darker, rising in on an arc. */}
-      <div className="relative bg-[#0a0a0a]">
+      {/* The founder and her line. Everything from here down is dark, rising in on an arc. */}
+      <div data-theme="dark" className="relative bg-[#0a0a0a]">
       <Arc className="fill-[#0a0a0a]" />
       <section className={`${section} py-24! lg:py-32!`}>
         <figure className="mx-auto grid max-w-[82rem] gap-y-10 lg:grid-cols-[1fr_2.5fr] lg:gap-x-12">

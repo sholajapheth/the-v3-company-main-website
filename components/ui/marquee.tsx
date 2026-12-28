@@ -27,7 +27,7 @@ export function Marquee({ items, className = "" }: { items: string[]; className?
               key={n}
               aria-hidden={repeat || undefined}
               style={{ "--i": n } as React.CSSProperties}
-              className={`absolute left-0 top-0 flex size-(--s) origin-top-left items-center justify-center rounded-full bg-white p-2 text-center font-mono text-[0.8125rem] font-bold uppercase leading-tight tracking-wide text-background [transform:rotate(calc(var(--i)*var(--step)))_translateY(calc(-1*var(--r)))_translate(-50%,-50%)] motion-reduce:static motion-reduce:[transform:none] lg:text-[clamp(0.6875rem,0.95vw,1rem)] ${hidden} ${repeat ? "motion-reduce:hidden" : ""}`}
+              className={`absolute left-0 top-0 flex size-(--s) origin-top-left items-center justify-center rounded-full bg-white p-2 text-center font-mono text-[0.8125rem] font-bold uppercase leading-tight tracking-wide text-foreground [transform:rotate(calc(var(--i)*var(--step)))_translateY(calc(-1*var(--r)))_translate(-50%,-50%)] motion-reduce:static motion-reduce:[transform:none] lg:text-[clamp(0.6875rem,0.95vw,1rem)] ${hidden} ${repeat ? "motion-reduce:hidden" : ""}`}
             >
               {item}
             </li>

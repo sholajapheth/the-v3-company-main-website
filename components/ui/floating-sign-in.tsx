@@ -34,8 +34,10 @@ export function FloatingSignIn() {
   }, []);
 
   return (
+    // Dark-theme colours: a white button shows on both the light and the dark parts.
     <div
-      className={`fixed bottom-4 right-4 z-50 rounded-md shadow-[0_6px_24px_rgba(0,0,0,0.45)] transition-[opacity,translate,visibility] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:bottom-6 sm:right-6 ${
+      data-theme="dark"
+      className={`fixed bottom-4 right-4 z-50 rounded-md shadow-[0_4px_16px_rgba(0,0,0,0.12)] transition-[opacity,translate,visibility] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:bottom-6 sm:right-6 ${
         shown ? "visible translate-y-0 opacity-100" : "invisible translate-y-6 opacity-0"
       }`}
     >
