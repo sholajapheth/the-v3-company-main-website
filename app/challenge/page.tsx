@@ -173,11 +173,11 @@ export default function ChallengePage() {
         <h2 className="mx-auto max-w-[18ch] text-balance text-center text-[2.25rem] font-semibold leading-[0.9] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
           What three minutes look like
         </h2>
-        <p className="mt-5 text-center font-medium text-muted sm:text-lg">
-          One for your words, one for your voice, one for your presence.
+        <p className="mt-10 text-center font-medium text-foreground sm:mt-14 sm:text-lg lg:text-2xl">
+          One for your <span className="rounded-md bg-verbal px-2 py-0.5 text-[#181818]">words</span>, one for your <span className="rounded-md bg-vocal px-2 py-0.5 text-[#181818]">voice</span>, one for your <span className="rounded-md bg-visual px-2 py-0.5 text-[#181818]">presence</span>.
         </p>
 
-        <div className="mt-16 lg:mt-20">
+        <div className="mt-20 lg:mt-28">
           <AppPreview titles={previewTitles} />
         </div>
       </section>
