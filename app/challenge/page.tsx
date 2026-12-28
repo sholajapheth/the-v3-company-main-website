@@ -5,6 +5,7 @@ import { FloatingSignIn } from "@/components/ui/floating-sign-in";
 import { KickoffBadge } from "@/components/ui/kickoff-badge";
 import { Marquee } from "@/components/ui/marquee";
 import { SiteHeader } from "@/components/ui/site-header";
+import { Sticker, stickerIcons } from "@/components/ui/sticker";
 import { StepList } from "@/components/ui/step-list";
 import { PillarBands } from "@/components/ui/pillar-bands";
 import { Scribble } from "@/components/ui/scribble";
@@ -13,22 +14,23 @@ import { signUpUrl } from "@/lib/app-url";
 const steps = [
   {
     title: "Watch",
+    sticker: "fill-[#8fa2f8] rotate-6",
     body: "Three one-minute clips to improve how you speak, sound and show up.",
-    fill: "bg-foreground lg:translate-x-6 lg:translate-y-6 lg:-rotate-6",
-    // play button
-    icon: "M10,16.5V7.5L16,12M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z",
+    fill: "bg-[#2f6b55] text-[#f8f1e4] max-lg:-rotate-3 lg:translate-x-6 lg:translate-y-6 lg:-rotate-3",
+    icon: stickerIcons.play,
   },
   {
     title: "Stay consistent",
+    sticker: "fill-accent rotate-3",
     body: "Mark the day done. Come back the next day.",
-    fill: "bg-foreground lg:z-10",
-    // flame
-    icon: "M17.66 11.2C17.43 10.9 17.15 10.64 16.89 10.38C16.22 9.78 15.46 9.35 14.82 8.72C13.33 7.26 13 4.85 13.95 3C13 3.23 12.17 3.75 11.46 4.32C8.87 6.4 7.85 10.07 9.07 13.22C9.11 13.32 9.15 13.42 9.15 13.55C9.15 13.77 9 13.97 8.8 14.05C8.57 14.15 8.33 14.09 8.14 13.93C8.08 13.88 8.04 13.83 8 13.76C6.87 12.33 6.69 10.28 7.45 8.64C5.78 10 4.87 12.3 5 14.47C5.06 14.97 5.12 15.47 5.29 15.97C5.43 16.57 5.7 17.17 6 17.7C7.08 19.43 8.95 20.67 10.96 20.92C13.1 21.19 15.39 20.8 17.03 19.32C18.86 17.66 19.5 15 18.56 12.72L18.43 12.46C18.22 12 17.66 11.2 17.66 11.2M14.5 17.5C14.22 17.74 13.76 18 13.4 18.1C12.28 18.5 11.16 17.94 10.5 17.28C11.69 17 12.4 16.12 12.61 15.23C12.78 14.43 12.46 13.77 12.33 13C12.21 12.26 12.23 11.63 12.5 10.94C12.69 11.32 12.89 11.7 13.13 12C13.9 13 15.11 13.44 15.37 14.8C15.41 14.94 15.43 15.08 15.43 15.23C15.46 16.05 15.1 16.95 14.5 17.5H14.5Z",
+    fill: "bg-[#8fa2f8] text-[#181818] max-lg:rotate-5 lg:z-10",
+    icon: stickerIcons.flame,
   },
   {
     title: "Get certified",
+    sticker: "fill-[#e9f8b8] rotate-6",
     body: "Complete 30 days and earn your certificate.",
-    fill: "bg-foreground lg:z-[15] lg:translate-y-6 lg:rotate-6",
+    fill: "bg-[#8a2f55] text-[#f8f1e4] max-lg:-rotate-4 lg:z-[15] lg:translate-y-6 lg:rotate-6",
     // trophy
     icon: "M18 2C17.1 2 16 3 16 4H8C8 3 6.9 2 6 2H2V11C2 12 3 13 4 13H6.2C6.6 15 7.9 16.7 11 17V19.08C8 19.54 8 22 8 22H16C16 22 16 19.54 13 19.08V17C16.1 16.7 17.4 15 17.8 13H20C21 13 22 12 22 11V2H18M6 11H4V4H6V11M20 11H18V4H20V11Z",
   },
@@ -138,24 +140,23 @@ export default function ChallengePage() {
       <Arc className="fill-background" />
       <section className={`${section} overflow-x-clip pt-24! pb-24! lg:pt-32! lg:pb-40!`}>
         <h2 className="text-center text-[2.25rem] font-semibold leading-[0.9] tracking-[-0.03em] sm:text-6xl lg:text-7xl">How it works</h2>
-        <StepList className="step-cards mx-auto mt-20 lg:mt-24 flex max-w-sm flex-col gap-6 lg:grid lg:max-w-6xl lg:grid-cols-3 lg:pb-6">
+        <StepList className="step-cards mx-auto mt-20 lg:mt-24 flex max-w-sm flex-col gap-6 max-lg:gap-16 max-lg:px-4 lg:grid lg:max-w-6xl lg:grid-cols-3 lg:pb-6">
           {steps.map((step, i) => (
             <li
               key={step.title}
               style={{ "--i": i } as React.CSSProperties}
-              className={`relative flex aspect-[3/4] max-lg:origin-top max-lg:sticky max-lg:top-[calc(5rem+var(--i)*0.875rem)] max-lg:mb-[calc((2-var(--i))*0.875rem)] flex-col items-center justify-between rounded-xl px-8 py-4 text-center lg:px-5 xl:px-8 text-background shadow-[0_6px_28px_rgba(0,0,0,0.45)] ${step.fill}`}
+              className={`relative flex aspect-[3/4] max-lg:sticky max-lg:top-[calc(5rem+var(--i)*0.875rem)] max-lg:mb-[calc((2-var(--i))*0.875rem)] flex-col items-center rounded-xl px-8 pb-4 pt-28 text-center lg:px-5 xl:px-8 max-lg:shadow-[0_0_24px_rgba(0,0,0,0.18)] ${step.fill}`}
             >
               {/* Icons: Material Design Icons by Pictogrammers */}
-              <svg aria-hidden viewBox="0 0 24 24" className="mt-4 h-24 w-24 fill-current lg:h-32 lg:w-32">
-                <path d={step.icon} />
-              </svg>
+              {/* Die-cut like a sticker: a fat white copy of the shape sits under the coloured one. */}
+              <Sticker icon={step.icon} className={`absolute -top-14 right-2 size-40 lg:size-44 ${step.sticker}`} />
               <div>
-                <h3 className="text-3xl font-extrabold uppercase leading-[0.9] tracking-[-0.03em] lg:text-2xl xl:text-3xl">
+                <h3 className="text-[2.5rem] font-extrabold uppercase leading-[0.9] tracking-[-0.03em] lg:text-3xl xl:text-[2.5rem]">
                   {step.title}
                 </h3>
-                <p className="mx-auto mt-3 max-w-[26ch] font-medium">{step.body}</p>
+                <p className="mx-auto mt-6 max-w-[26ch] font-medium lg:text-2xl lg:leading-snug">{step.body}</p>
               </div>
-              <span className="flex size-10 items-center justify-center rounded-full bg-background text-sm font-bold text-foreground">{i + 1}</span>
+              <span className="absolute inset-x-0 bottom-4 text-7xl font-semibold leading-none">{i + 1}</span>
             </li>
           ))}
         </StepList>
