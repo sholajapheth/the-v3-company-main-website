@@ -2,10 +2,12 @@ import Image from "next/image";
 import { AppPreview } from "@/components/ui/app-preview";
 import { ButtonLink } from "@/components/ui/button";
 import { FloatingSignIn } from "@/components/ui/floating-sign-in";
+import { KickoffBadge } from "@/components/ui/kickoff-badge";
 import { Marquee } from "@/components/ui/marquee";
 import { SiteHeader } from "@/components/ui/site-header";
 import { StepList } from "@/components/ui/step-list";
-import { PILLARS } from "@/components/ui/pillars";
+import { PillarBands } from "@/components/ui/pillar-bands";
+import { Scribble } from "@/components/ui/scribble";
 import { signUpUrl } from "@/lib/app-url";
 
 const steps = [
@@ -65,9 +67,6 @@ const philosophy = [
   { name: "Precision", body: "Clarity of thought, intentional expression, excellence in execution." },
 ];
 
-// Where each V sits around the hero sticker: Verbal, Vocal, Visual.
-const vSpots = ["-left-5 top-1/4 -rotate-12 sm:-left-20", "-right-4 bottom-1/3 rotate-6 sm:-right-16", "-left-4 bottom-[12%] rotate-3 sm:-left-12"];
-
 const section = "mx-auto w-full max-w-[100rem] px-5 py-14 sm:px-10 lg:py-20";
 
 // The arched top of a band, drawn over the bottom of the section above it.
@@ -91,22 +90,23 @@ export default function ChallengePage() {
         {/* One centred column. */}
         <div className="mx-auto flex w-full max-w-[100rem] flex-col items-center gap-10 px-5 pb-16 pt-10 sm:px-10 sm:pb-32 sm:pt-16 lg:pb-44">
           <div className="flex flex-col items-center text-center">
-            <p className="mb-5 rounded-full bg-[#2e2e2e] px-4 py-2 font-mono text-[0.8125rem] font-bold uppercase tracking-wide text-foreground">
-              Kicks off 2 Jan
-            </p>
+            <KickoffBadge className="mb-5 rounded-full bg-(--chip) px-4 py-2 font-mono text-[0.8125rem] font-bold uppercase tracking-wide text-foreground" />
             <h1 className="text-[clamp(2.25rem,10.5vw,3.5rem)] font-semibold leading-[0.9] tracking-[-0.03em] lg:text-[clamp(4rem,7.5vw,6rem)]">
               3 minutes
               <span className="block whitespace-nowrap">
-                a day. <span className="font-serif font-normal italic">That&apos;s it.</span>
+                a day. <span className="relative font-serif font-normal italic">
+                  That&apos;s it.
+                  <Scribble />
+                </span>
               </span>
             </h1>
 
-            <p className="mt-7 max-w-lg font-medium text-base text-muted sm:text-lg">
+            <p className="mt-10 max-w-lg font-medium text-base text-foreground sm:mt-14 sm:text-lg lg:max-w-2xl lg:text-2xl">
               One minute each for how you speak, sound and show up. No workshops,
               no homework, just the streak.
             </p>
 
-            <ButtonLink href={signUpUrl} variant="primary" className="mt-8">
+            <ButtonLink href={signUpUrl} variant="primary" className="mt-10 sm:mt-12">
               Start
               <svg aria-hidden viewBox="0 0 24 24" className="ml-1.5 h-5 w-5">
                 {/* Play icon: Material Design Icons by Pictogrammers */}
@@ -114,28 +114,19 @@ export default function ChallengePage() {
               </svg>
             </ButtonLink>
 
-            {/* Winfrey as a torn-out sticker, with the three Vs stuck around her */}
-            <div className="relative mt-10 w-72 sm:w-[28rem]">
+            {/* Winfrey as a torn-out sticker, in front of a band for each of the three Vs */}
+            <div className="relative mt-10 w-[calc(100vw-1rem)] max-w-[22rem] sm:w-[32rem] sm:max-w-none lg:w-[36rem]">
+              <PillarBands />
               <Image
                 src="/brand/founder-sticker.webp"
                 alt="Winfrey Agbelese, founder of The V3 Company"
-                width={502}
-                height={456}
+                width={1184}
+                height={1419}
                 preload
                 // Served as made: resizing and re-compressing it blurs the face and the paper edge.
                 unoptimized
-                className="h-auto w-full"
+                className="relative z-10 mx-auto h-auto w-[82%] sm:w-full drop-shadow-[0_10px_24px_rgba(40,30,20,0.22)]"
               />
-              <ul aria-label="The three Vs">
-                {Object.values(PILLARS).map((pillar, i) => (
-                  <li
-                    key={pillar.name}
-                    className={`absolute rounded-md border-[3px] border-foreground px-3 py-1 font-mono text-xs font-bold uppercase tracking-wide text-background sm:text-sm ${pillar.badge} ${vSpots[i]}`}
-                  >
-                    {pillar.name}
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
