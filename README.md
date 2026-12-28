@@ -24,7 +24,8 @@ Then open the address that `pnpm dev` prints.
 |---|---|
 | `NEXT_PUBLIC_APP_URL` | Address of the streaks app, without a trailing slash |
 
-The Start and Sign in buttons link to `/sign-up` and `/sign-in` at that address. The example value
+The Start and Sign in buttons link to `/sign-up` and `/sign-in` at that address, and the footer
+links to `/privacy` and `/terms`. The example value
 is `http://localhost:3000`, which is also the default port for this site. To run both locally,
 start the app first so that it takes port 3000.
 
@@ -41,16 +42,16 @@ start the app first so that it takes port 3000.
 
 | Path | Contents |
 |---|---|
-| `app/` | The challenge page, layout, global styles and favicon |
+| `app/` | The challenge page, layout, global styles and icons |
 | `components/ui/` | Shared pieces of the page |
 | `lib/` | Links to the streaks app |
-| `public/brand/` | Logo and founder images ([notes](docs/brand.md)) |
-| `public/fonts/` | The Switzer font |
+| `public/brand/` | Logo, founder and paperclip images ([notes](docs/brand.md)) |
+| `public/fonts/` | The Switzer and Patrick Hand fonts |
 
 ## Deploying
 
 Set `NEXT_PUBLIC_APP_URL` in the hosting project before building. The value is fixed at build
-time, so rebuild after changing it. Without it, Start and Sign in lead to missing pages.
+time, so rebuild after changing it. Without it, those buttons and links lead to missing pages.
 
 ## Design and copy
 
