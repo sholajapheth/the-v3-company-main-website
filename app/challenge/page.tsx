@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { AppPreview } from "@/components/ui/app-preview";
 import { ButtonLink } from "@/components/ui/button";
@@ -10,7 +11,7 @@ import { StepList } from "@/components/ui/step-list";
 import { TapedPrint } from "@/components/ui/taped-print";
 import { PillarBands } from "@/components/ui/pillar-bands";
 import { Scribble } from "@/components/ui/scribble";
-import { signUpUrl } from "@/lib/app-url";
+import { privacyUrl, signUpUrl, termsUrl } from "@/lib/app-url";
 
 const steps = [
   {
@@ -259,6 +260,14 @@ export default function ChallengePage() {
           </svg>
         </ButtonLink>
       </section>
+      <footer className="flex justify-center gap-6 px-5 pb-10 text-sm font-medium text-muted">
+        <Link href={privacyUrl} className="underline">
+          Privacy Policy
+        </Link>
+        <Link href={termsUrl} className="underline">
+          Terms of Service
+        </Link>
+      </footer>
       </div>
     </div>
   );

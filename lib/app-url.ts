@@ -4,3 +4,5 @@ const base = process.env.NEXT_PUBLIC_APP_URL ?? "";
 
 export const signUpUrl = `${base}/sign-up`;
 export const signInUrl = `${base}/sign-in`;
+export const privacyUrl = `${base}/privacy`;
+export const termsUrl = `${base}/terms`;
