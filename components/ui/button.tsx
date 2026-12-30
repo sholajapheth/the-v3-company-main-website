@@ -9,14 +9,17 @@ const faceBase =
 
 const variants = {
   /** The accent colour means "tap here" — use it for the one main action on a screen. */
-  primary: "bg-accent text-background",
-  /** Secondary actions, on dark backgrounds. */
-  light: "bg-white text-background",
+  primary: "bg-accent text-(--on-accent)",
+  /** Secondary actions: white on dark, near-black on light. */
+  light: "bg-(--key) text-(--key-text)",
+  /** A button that can't be pressed yet: pale grey, so it no longer says "tap here". */
+  disabled: "bg-[#e7e5e2] text-[#8d8a86] group-hover:brightness-100!",
 };
 
 const edges = {
   primary: "[--edge:#a9481a]",
-  light: "[--edge:#a3a3a3]",
+  light: "[--edge:var(--key-edge)]",
+  disabled: "[--edge:#cbc8c3]",
 };
 
 const sizes = {
@@ -59,6 +62,20 @@ export function ButtonLink({
     <Link href={href} className={`${base} ${depths[style.size ?? "md"].room} ${className}`}>
       <Key {...style} />
     </Link>
+  );
+}
+
+export function Button({
+  variant,
+  size,
+  children,
+  className = "",
+  ...props
+}: Style & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button className={`${base} ${depths[size ?? "md"].room} cursor-pointer disabled:pointer-events-none ${className}`} {...props}>
+      <Key variant={props.disabled ? "disabled" : variant} size={size}>{children}</Key>
+    </button>
   );
 }
 

@@ -81,7 +81,7 @@ function Arc({ className }: { className: string }) {
 
 export default function ChallengePage() {
   return (
-    <div className="flex flex-1 flex-col">
+    <div data-theme="dark" className="flex flex-1 flex-col">
       <SiteHeader />
       <FloatingSignIn />
 

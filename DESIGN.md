@@ -1,56 +1,38 @@
 # V3 design system (website)
 
-Tokens live in `app/globals.css`; shared pieces in `components/ui/`. Sources: the redesign
-brief (27 Dec 2026) and the V3 Company Profile.
+Tokens live in `app/globals.css`. The source of truth is the challenge app's `DESIGN.md`; this file
+records what the company site shares with it and where it differs.
 
-## Colour
+## Shared with the app
 
-| Token | Value | Use |
-|---|---|---|
-| `background` | `#181818` | Page |
-| `surface` | `#222222` | Hero panel, phone sheet |
-| `foreground` | `#F4F2EF` | Text, step cards |
-| `muted` | `#A8A5A0` | Secondary text |
-| `accent` | `#E8702E` | Actions, progress marks, scrollbar, the "Why V3?" note |
-| `verbal` | `#8AB8FF` | Verbal tags |
-| `vocal` | `#BFA3FF` | Vocal tags |
-| `visual` | `#6FD3B3` | Visual tags |
-| `border` | `#383735` | Dividers |
+- **Colour:** orange (`#E8620A`), black and warm white only. The light page is cream, `#FBF9F1` (the app uses `#F7F4F2`). Pillar colours are shades of the orange,
+  used for tags and large pillar names, never buttons. Always name a pillar in words too.
+- **Type:** Switzer for everything, Geist Mono for buttons and tabs, Lora italic as a rare accent.
+- **Buttons:** the press-down "key" in `components/ui/button.tsx`. The orange button has a white
+  label (the app uses near-black).
+- **Arcs** between light and dark bands. Company pages are light, with dark bands set by `data-theme`.
 
-The lower part of the landing page is darker, `#0A0A0A`. The neutrals and pillar colours are
-proposals, still to be confirmed against the logo files. Pillar colours are for tags only,
-never buttons.
+## Company site
 
-## Type
+The readers are HR and learning leads, executives and busy professionals: less playful than the
+app, no less inventive.
 
-- Switzer (variable, `public/fonts/`): everything by default. Headlines are semibold with tight tracking.
-- Lora italic: "That's it" and "Why V3?" only.
-- Geist Mono (`font-mono`): buttons, pills and the date badge. Uppercase, `tracking-wide`.
-- `label` utility: 12px, bold, uppercase, letter-spaced, for tags.
+- No sticker icons, tilted cards, spinning wheels or handwritten notes. `/challenge` is the exception.
+- Photos of Winfrey are in colour for now, with the `grain` utility where framed. The founder portrait on the home
+  page is a sticker (cut-out with her chair and a cream border) on the `sunset-wash` utility (grainy orange and yellow with a touch of pink), the one
+  place the site leaves the orange palette.
+- One orange button per page. The header has none.
+- Nothing moves until tapped or scrolled. GSAP with ScrollTrigger drives the scroll story
+  (`components/site/story.tsx`); everything else is CSS and SVG. Respect `prefers-reduced-motion`.
+- Other interactions use radio buttons with `:has()` or native popovers, so they work without JavaScript.
+- Design at 360px and 1280px. Keep a page under 300 KB before video.
 
-## Space and shape
+## Content
 
-- Page gutter 20px on phones, 40px from `sm`. Content width up to 100rem.
-- Cards 12px radius. Audience pills and hero circles are fully round; video tags are only
-  slightly rounded.
-- A shallow arc marks the end of the hero, the change to the darker band, and the top of the sheet in the phone.
-
-## Buttons
-
-`ButtonLink` is a "key": the face presses down onto a fixed edge. `primary` (orange) is the main
-action, `light` (white) is secondary. Sizes: `sm` (header), `md`, and `huge` (closing Start).
-
-## Motion
-
-- The skills wheel and the audience row loop continuously; only the row pauses on hover.
-- Step cards rise and lean on hover; on phones and tablets (below `lg`) they stack as you scroll.
-- The floating Sign in button eases in over 250ms, once half the hero has scrolled away.
-- All of it is still under `prefers-reduced-motion`.
-
-## Rules
-
-- One job and one main button per screen.
+- No invented clients, quotes, credentials, prices or dates. Unconfirmed facts stay empty in
+  `lib/content/` and off the page.
+- The customer reply in the scroll story is invented to show the method. Never present it as a
+  real client or quote.
+- In the story only the reply moves: its words glide to a new layout once per step (GSAP Flip),
+  never dragged by the scroll. Everything around it stays put.
 - Say "3 minutes a day", never "3 videos a day".
-- Design at 360px and 1280px. Nothing autoplays with sound or video.
-- The brief asks for under 300 KB per page before video. The page is about 308 KB, mostly scripts,
-  fonts and the images.

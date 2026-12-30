@@ -15,6 +15,7 @@ const lora = Lora({
   subsets: ["latin"],
   weight: "400",
   style: "italic",
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
@@ -23,9 +24,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "The V3 Company | Verbal. Vocal. Visual.",
+  title: {
+    default: "The V3 Company | Communication training in Nigeria",
+    template: "%s | The V3 Company",
+  },
   description:
-    "A daily communication challenge from The V3 Company. Build a streak, strengthen how you speak, sound and present.",
+    "Communication training, coaching and speaking across what you say, how you sound and how you show up. Verbal. Vocal. Visual.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

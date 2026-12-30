@@ -1,17 +1,61 @@
 @import "tailwindcss";
 
-/* Token reference and usage rules: DESIGN.md */
-:root {
-  --background: #181818;
-  --surface: #222222;
-  --foreground: #f4f2ef;
-  --muted: #a8a5a0;
-  --accent: #e8702e;
-  --border: #383735;
-  /* Pillar tags only, never buttons. */
-  --verbal: #8ab8ff;
-  --vocal: #bfa3ff;
-  --visual: #6fd3b3;
+/* Token reference and usage rules: DESIGN.md. Copied from the challenge app. */
+/* Company pages set data-theme="light"; dark bands inside them set data-theme="dark". */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #141414;
+  --surface: #1f1f1f;
+  --foreground: #ffffff;
+  --muted: #ada7a3;
+  --accent: #e8620a;
+  --border: #37322f;
+  /* Pillar tags only, never buttons. Always name the pillar in words too. */
+  --verbal: #fcd9c0;
+  --vocal: #f6a469;
+  --visual: #e8620a;
+  --accent-soft: #fde9dc;
+  /* The secondary button, and text on orange. */
+  --key: #ffffff;
+  --key-text: #141414;
+  --key-edge: #a3a3a3;
+  --on-accent: #ffffff;
+}
+
+[data-theme="light"],
+:root:has([data-theme="light"]:not([style*="display: none"])) {
+  color-scheme: light;
+  --background: #fbf9f1;
+  --surface: #fdfcf7;
+  --foreground: #141414;
+  --muted: #615c58;
+  --border: #e4ddd8;
+  --key: #141414;
+  --key-text: #ffffff;
+  --key-edge: #000000;
+}
+
+/* The whole page fades to a warmer cream while the home page's scene is on screen. */
+@property --background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fbf9f1;
+}
+/* Written this way to outrank the light theme's own selectors. */
+:root:has([data-theme="light"] [data-lit]),
+:root:has([data-theme="light"] [data-lit]) [data-theme="light"] {
+  --background: #fcf8e8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:has([data-theme="light"]:not([style*="display: none"])),
+  [data-theme="light"] {
+    transition: --background 0.7s ease;
+  }
+}
+
+[data-theme] {
+  color: var(--foreground);
 }
 
 @theme inline {
@@ -20,6 +64,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-border: var(--border);
   --color-verbal: var(--verbal);
   --color-vocal: var(--vocal);
@@ -115,5 +160,100 @@ body {
   }
   .step-cards > li:has(~ li:hover) {
     transform: translateX(-3rem);
+  }
+}
+
+/* Film grain over the black-and-white photos. The parent must be `relative`. */
+@utility grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/*
+ * The orange wash behind the cut-out of Winfrey: a light pool low in the middle,
+ * deepening to burnt orange at the top corners, under a fine speckle. The parent
+ * must be `relative` and its content must sit above with `relative`.
+ */
+@utility sunset-wash {
+  background:
+    radial-gradient(70% 45% at 0% 0%, #e0709f 0%, transparent 100%),
+    radial-gradient(90% 55% at 100% 100%, #f4e04d 10%, transparent 100%),
+    linear-gradient(165deg, #e8748c 0%, #ee7a45 24%, #f28a1e 45%, #f4a72a 66%, #f2c53d 84%, #f3da4c 100%);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.45;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.98 0 0 0 0 0.92 5 0 0 0 -2.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Sits over whatever holds `anchor-name: --need`. Hidden where anchors are not supported. */
+@utility slide-marker {
+  display: none;
+
+  @supports (anchor-name: --need) {
+    display: block;
+    position: absolute;
+    position-anchor: --need;
+    top: anchor(top);
+    left: anchor(left);
+    width: anchor-size(width);
+    height: anchor-size(height);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-property: top, left, width, height;
+      transition-duration: 0.5s;
+      transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+  }
+}
+
+/* The window each split line slides through, with room for descenders. */
+.need-line-mask {
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
+}
+
+/*
+ * The arrow on a row, for a laptop with a mouse. It comes in along its own
+ * diagonal from the bottom left, and leaves the same way towards the top right.
+ * It never fades: the edges of its window cut it off. The outer box handles
+ * leaving and the inner one arriving, so the arrow can return to its starting
+ * place out of sight once it has gone.
+ */
+@media (width >= 64rem) and (hover: hover) {
+  [data-arrow-row] .arrow-in {
+    visibility: hidden;
+    translate: -100% 100%;
+    /* Hidden first, moved later: both at once can show it for a frame. */
+    transition: visibility 0s linear 0.45s, translate 0s linear 0.7s;
+  }
+  [data-arrow-row] .arrow-out {
+    translate: 100% -100%;
+    transition: translate 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  [data-arrow-row]:is(:hover, :focus-visible) .arrow-in {
+    visibility: visible;
+    translate: 0 0;
+    transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  }
+  [data-arrow-row]:is(:hover, :focus-visible) .arrow-out {
+    translate: 0 0;
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-arrow-row] :is(.arrow-in, .arrow-out) {
+    transition: none !important;
   }
 }

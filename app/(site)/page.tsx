@@ -1,0 +1,165 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Arrow } from "@/components/site/arrow";
+import { VocalShape } from "@/components/site/headline-shapes";
+import { NeedMotion } from "@/components/site/need-motion";
+import { Story } from "@/components/site/story";
+import { ButtonLink } from "@/components/ui/button";
+import { signUpUrl } from "@/lib/app-url";
+
+const container = "mx-auto w-full max-w-[90rem] px-5 sm:px-10";
+
+// Each visitor sees only what applies to them. `shown` is written out in full so Tailwind can see it.
+// On a laptop with a mouse, these columns slide left to let the row's arrow in,
+// and slide back once it has wiped away.
+const makeRoom =
+  "lg:transition-[translate] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:delay-300 lg:group-hover/row:delay-0 lg:group-focus-visible/row:delay-0 lg:[@media(hover:hover)]:will-change-[translate] lg:[@media(hover:hover)]:translate-x-13 lg:group-hover/row:!translate-x-0 lg:group-focus-visible/row:!translate-x-0";
+
+// While one row is hovered or focused, the others step back.
+const dimOthers =
+  "[@media(hover:hover)]:[&:has(a:hover)>li:not(:has(a:hover))]:opacity-35 [&:has(a:focus-visible)>li:not(:has(a:focus-visible))]:opacity-35";
+
+const needs = [
+  {
+    id: "team",
+    words: "my team",
+    detail: "Training shaped around your people, your sector and the situations they face.",
+    offers: [
+      { name: "Customer-Facing Excellence", kind: "Corporate programme", body: "For staff whose words shape how customers see you.", href: "/training" },
+      { name: "Communications Workshop", kind: "Teams and groups", body: "Find the gaps, practise the techniques, build better habits.", href: "/training" },
+    ],
+    action: { label: "Train your team", href: "/training" },
+    shown: "group-has-[#need-team:checked]/need:block",
+  },
+  {
+    id: "self",
+    words: "myself",
+    detail: "Three minutes a day on how you speak, sound and show up.",
+    offers: [
+      { name: "90-day challenge", kind: "Daily practice", body: "Short daily clips on words, voice and presence.", href: "/challenge" },
+      { name: "V3 Devotional", kind: "Coming soon", body: "A daily guide that grows out of the challenge.", href: "/devotional" },
+    ],
+    action: { label: "Join the challenge", href: signUpUrl },
+    shown: "group-has-[#need-self:checked]/need:block",
+  },
+  {
+    id: "event",
+    words: "my event",
+    detail: "Winfrey Agbelese, on your stage.",
+    offers: [{ name: "Speaking", kind: "Events", body: "Keynotes, seminars, facilitation and moderation.", href: "/speaking" }],
+    action: { label: "Request Winfrey to speak", href: "/speaking" },
+    shown: "group-has-[#need-event:checked]/need:block",
+  },
+];
+
+export default function HomePage() {
+  return (
+    <>
+      <section className={`${container} pt-8 text-center lg:pt-16`}>
+        {/* Ragged on purpose: the block is centred, its lines are left-aligned and the last one steps in. */}
+        <h1 className="mx-auto w-fit text-left text-[clamp(2.5rem,11.6vw,5rem)] font-semibold leading-[0.82] tracking-[-0.05em] lg:text-[clamp(6rem,12vw,11rem)]">
+          <span className="block">Better</span>
+          <span className="block">communication</span>
+          <span className="block pl-[1.2em] text-muted">
+            <VocalShape /> starts here.
+          </span>
+        </h1>
+        <p className="mx-auto mt-10 max-w-xl text-lg font-medium lg:mt-14 lg:text-xl">
+          Training for teams, leaders and professionals in what they say, how they sound and how they show up.
+        </p>
+        <ButtonLink href="/training" className="mt-10 lg:mt-12">
+          Train your team
+        </ButtonLink>
+      </section>
+
+      {/*
+       * Phones read the company, the photograph, then Winfrey. From lg the two
+       * pieces of text share the left column and the photograph takes the right.
+       */}
+      <section className={`${container} mt-28 grid gap-10 lg:mt-48 lg:grid-cols-[1fr_1.05fr] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-28 lg:gap-y-0 xl:gap-x-44`}>
+        <h2 className="text-2xl font-semibold leading-[1.15] tracking-[-0.025em] sm:text-3xl xl:text-[2.25rem]">
+          The V3 Company is built on a simple principle: communication is a skill you can understand, develop, practise
+          and improve. We help teams, leaders and professionals with what they say, how they sound and how they show up.
+        </h2>
+        <div className="sunset-wash relative aspect-[4/5] overflow-hidden rounded-2xl lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <Image src="/brand/winfrey-sticker.webp" alt="Winfrey Agbelese, founder of The V3 Company, seated in a wooden chair" fill sizes="(min-width: 90rem) 43rem, (min-width: 64rem) 50vw, 100vw" className="object-contain object-bottom" />
+        </div>
+        <div className="max-w-sm pl-8 lg:col-start-1 lg:ml-24 lg:mt-20 lg:max-w-md">
+          <p className="text-muted">
+            Winfrey Agbelese, our founder, is a communications strategist, broadcast media professional, speaker, trainer
+            and leadership communication expert.
+          </p>
+          <p className="mt-4 text-muted">
+            Her experience in broadcast media and communication training informs the direction of the company.
+          </p>
+          <Link href="/about" className="mt-3 inline-block py-2 font-medium underline">
+            More about Winfrey
+          </Link>
+        </div>
+      </section>
+
+      {/* A story told by scrolling: the three Vs at work on one sentence. Full width, so it can pin. */}
+      <section className="mt-16 lg:motion-safe:mt-0">
+        <Story />
+      </section>
+
+      {/* A sentence the visitor finishes, which picks what is listed below it. Radios and :has(), no JavaScript. */}
+      <fieldset className={`group/need ${container} min-w-0 py-20 lg:py-32`}>
+        <legend className="sr-only">I&apos;m here for</legend>
+        <NeedMotion initial="team">
+        <p aria-hidden className="text-[clamp(3rem,18.5vw,5rem)] font-semibold leading-[0.9] tracking-[-0.05em] sm:text-8xl lg:text-[9rem]">I&apos;m here for</p>
+        <div className="relative mt-6 flex flex-col gap-2 sm:flex-row lg:mt-8">
+          {/* The darker background is anchored to the chosen word and slides to it. */}
+          <span aria-hidden className="slide-marker pointer-events-none z-1 rounded-xl bg-[#e3d9cb]" />
+          {needs.map((need, i) => (
+            <label key={need.id} className="cursor-pointer rounded-xl bg-[#f1ece4] px-6 py-4 text-3xl font-semibold tracking-[-0.03em] text-muted transition-colors duration-300 hover:text-foreground has-checked:bg-[#e3d9cb] has-checked:text-foreground has-checked:[anchor-name:--need] supports-[anchor-name:--a]:has-checked:bg-[#f1ece4] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent lg:px-10 lg:text-5xl">
+              <input type="radio" name="need" value={need.id} id={`need-${need.id}`} defaultChecked={i === 0} className="sr-only" />
+              {/* Above the sliding background. */}
+              <span className="relative z-2">{need.words}</span>
+            </label>
+          ))}
+        </div>
+        <div data-panels className="relative">
+        {needs.map((need) => (
+          <div key={need.id} data-need={need.id} className={`group/panel hidden ${need.shown}`}>
+            <p data-line className="pt-8 max-w-xl text-lg font-medium lg:pt-12 lg:text-2xl">{need.detail}</p>
+            <ul className={`mt-6 lg:mt-8 ${dimOthers}`}>
+              {need.offers.map((offer) => (
+                <li key={offer.name} className="border-b border-border transition-opacity duration-500 ease-out group-data-leaving/panel:border-transparent">
+                  <Link data-arrow-row href={offer.href} className="group/row grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-1.5 py-6 lg:grid-cols-[1.4fr_12rem_1fr_1.25rem] lg:items-center lg:gap-x-8 lg:py-8">
+                    <span data-line className="col-start-1 text-2xl font-semibold leading-tight tracking-[-0.02em] lg:text-3xl">{offer.name}</span>
+                    <span data-line className={`col-start-1 text-sm font-medium text-muted lg:col-start-2 ${makeRoom}`}>{offer.kind}</span>
+                    <span data-line className={`col-start-1 font-medium lg:col-start-3 ${makeRoom}`}>{offer.body}</span>
+                    <span aria-hidden className="col-start-2 row-span-3 row-start-1 self-center text-foreground lg:col-start-4 lg:row-span-1 lg:justify-self-end">
+                      {/* One box brings the arrow in, the other takes it out (see globals.css). */}
+                      {/* The window that cuts the arrow off as it comes and goes, on hover or when the rows change. */}
+                      <span className="block overflow-hidden">
+                        <span data-rise className="block">
+                          <span className="arrow-out block">
+                            <span className="arrow-in block">
+                              <Arrow className="block size-3.5 lg:size-5" />
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {/* The button slides inside its own window, like a line of text. */}
+            <div className="mt-8 overflow-clip pb-1">
+              <div data-rise>
+                <ButtonLink href={need.action.href}>
+                  {need.action.label}
+                </ButtonLink>
+              </div>
+            </div>
+          </div>
+        ))}
+        </div>
+        </NeedMotion>
+      </fieldset>
+    </>
+  );
+}
