@@ -1,12 +1,13 @@
 import type { NextConfig } from "next";
+import { challengeUrl } from "./lib/app-url";
 
 const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
   },
-  // For now the challenge is the only page. Temporary, so that "/" can become a home page later.
-  redirects: async () => [{ source: "/", destination: "/challenge", permanent: false }],
+  // The challenge page now lives in the app; old links to it are sent there.
+  redirects: async () => [{ source: "/challenge", destination: challengeUrl, permanent: false }],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
