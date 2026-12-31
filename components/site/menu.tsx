@@ -10,7 +10,7 @@ import { challengeUrl, newTab } from "@/lib/app-url";
  * into a cross; closing, they straighten first and then part.
  */
 const bar = (open: boolean) =>
-  `absolute left-1/2 top-1/2 -ml-3 -mt-px h-0.5 w-6 rounded-full bg-current duration-200 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none [transition-property:translate,rotate] ${
+  `absolute left-1/2 top-1/2 -ml-2.5 -mt-px h-0.5 w-5 rounded-full bg-current duration-200 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none [transition-property:translate,rotate] ${
     open ? "[transition-delay:0ms,180ms]" : "[transition-delay:180ms,0ms]"
   }`;
 
@@ -21,6 +21,7 @@ const GROUPS = [
   { need: "My event", links: [{ href: "/speaking", label: "Speaking" }] },
 ];
 const MORE = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -31,6 +32,11 @@ export function Menu() {
   const button = useRef<HTMLButtonElement>(null);
   // Pages are kept alive between visits, so close the menu when a link is taken.
   const close = () => setOpen(false);
+  // A link to the page already on show goes nowhere, so go to its top instead.
+  const go = (href: string) => {
+    close();
+    if (href === window.location.pathname) window.scrollTo(0, 0);
+  };
   // Each block slides up into place, one after the other, once the sheet is growing.
   const rise = (i: number) => ({ transitionDelay: open ? `${180 + i * 60}ms` : "0ms" });
   const risen = `transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${open ? "" : "translate-y-full"}`;
@@ -74,19 +80,20 @@ export function Menu() {
         aria-controls="menu"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen(!open)}
-        className="relative z-10 block size-11 cursor-pointer rounded-lg border border-foreground/20 bg-foreground/5"
+        data-menu-button
+        className="relative z-10 block size-10 cursor-pointer rounded-lg border border-foreground/20 bg-foreground/5"
       >
         <div className={`${bar(open)} ${open ? "rotate-45" : "-translate-y-1"}`} />
         <div className={`${bar(open)} ${open ? "-rotate-45" : "translate-y-1"}`} />
       </button>
 
-      {/* Closed, the sheet is clipped to exactly the button: 44px square, centred in the h-16 header. */}
+      {/* Closed, the sheet is clipped to exactly the button: 40px square, centred in the h-16 header. */}
       <div
         id="menu"
         className={`absolute inset-x-0 top-0 flex h-dvh flex-col overflow-y-auto bg-[#fbf9f1] px-5 pb-6 pt-20 duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none sm:px-10 [transition-property:clip-path,visibility] ${
           open
             ? "visible [clip-path:inset(0_0_0_0_round_0px)]"
-            : "invisible [clip-path:inset(10px_20px_calc(100%-54px)_calc(100%-64px)_round_8px)] sm:[clip-path:inset(10px_40px_calc(100%-54px)_calc(100%-84px)_round_8px)]"
+            : "invisible [clip-path:inset(12px_20px_calc(100%-52px)_calc(100%-60px)_round_8px)] sm:[clip-path:inset(12px_40px_calc(100%-52px)_calc(100%-80px)_round_8px)]"
         }`}
       >
         <nav aria-label="Main" className="flex flex-1 flex-col">
@@ -113,7 +120,7 @@ export function Menu() {
               <ul className="flex gap-8">
                 {MORE.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} onClick={close} className="block py-3 text-xl font-semibold tracking-[-0.02em]">
+                    <Link href={item.href} onClick={() => go(item.href)} className="block py-3 text-xl font-semibold tracking-[-0.02em]">
                       {item.label}
                     </Link>
                   </li>

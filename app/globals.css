@@ -73,6 +73,32 @@ body {
   }
 }
 
+/*
+ * On a phone, once the page has moved on, the header that comes back on the way
+ * up is only the menu button. The bar and logo stay while the menu is open. The
+ * short delay lets them leave with the header, not blink out before it.
+ */
+@media (width < 64rem) {
+  [data-past]:not(:has([aria-expanded="true"])) {
+    background: transparent;
+    pointer-events: none;
+    transition:
+      translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0s 0.3s;
+
+    header > a {
+      visibility: hidden;
+      transition: visibility 0s 0.3s;
+    }
+
+    /* Solid, as the page now shows through around it. */
+    [data-menu-button] {
+      pointer-events: auto;
+      background: #fbf9f1;
+    }
+  }
+}
+
 /* Small uppercase letter-spaced label for days, dates and section names. */
 @utility label {
   font-size: 0.75rem;
