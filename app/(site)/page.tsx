@@ -113,14 +113,14 @@ export default function HomePage() {
         <p aria-hidden className="text-[clamp(3rem,18.5vw,5rem)] font-semibold leading-[0.9] tracking-[-0.05em] sm:text-8xl lg:text-[9rem]">I&apos;m here for</p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row lg:mt-8">
           {needs.map((need, i) => (
-            <label key={need.id} className="group/pill relative cursor-pointer overflow-hidden rounded-xl bg-[#e8e6e1] text-3xl font-semibold tracking-[-0.03em] text-muted transition-colors duration-200 hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent lg:text-5xl">
+            <label key={need.id} className="group/pill relative cursor-pointer overflow-hidden rounded-xl bg-[#e8e6e1] text-xl font-semibold tracking-[-0.03em] text-muted transition-colors duration-200 hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent sm:text-3xl lg:text-5xl">
               <input type="radio" name="need" value={need.id} id={`need-${need.id}`} defaultChecked={i === 0} className="sr-only" />
               {/*
                * On hover the words roll up and out of the button, and a copy rolls in
                * from below. Each fills the button, so its edges are what cut them off.
                */}
-              <span className={`block px-6 py-4 group-hover/pill:-translate-y-full lg:px-10 ${roll}`}>{need.words}</span>
-              <span aria-hidden className={`absolute inset-0 translate-y-full px-6 py-4 group-hover/pill:translate-y-0 lg:px-10 ${roll}`}>
+              <span className={`block px-5 py-3 group-hover/pill:-translate-y-full sm:px-6 sm:py-4 lg:px-10 ${roll}`}>{need.words}</span>
+              <span aria-hidden className={`absolute inset-0 translate-y-full px-5 py-3 group-hover/pill:translate-y-0 sm:px-6 sm:py-4 lg:px-10 ${roll}`}>
                 {need.words}
               </span>
             </label>

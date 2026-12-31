@@ -76,9 +76,10 @@ function Reply({ level, ghost = false }: { level: number; ghost?: boolean }) {
               <span key={w} className={i === words.length - 1 ? "whitespace-nowrap" : ""}>
                 <span {...word} className="inline-block">
                   {w === "today." ? (
-                    <>
-                      <span className={level > 1 ? "text-[1.2em] text-[#c2500a] underline decoration-accent decoration-[0.1em] underline-offset-[0.18em]" : ""}>today</span>.
-                    </>
+                    // The full stop takes the colour too, but not the underline or the extra size.
+                    <span className={level > 1 ? "text-accent" : ""}>
+                      <span className={level > 1 ? "text-[1.2em] underline decoration-accent decoration-[0.1em] underline-offset-[0.18em]" : ""}>today</span>.
+                    </span>
                   ) : (
                     w
                   )}
