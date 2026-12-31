@@ -12,7 +12,7 @@ challenge app, no less inventive. Their wrapper carries `data-site`, which sets 
 - **Colour:** orange `#E8620A`, black and cream `#FBF9F1`, cooling to `#F1F0EC` while the home
   page's scenario is on screen, and white for "I'm here for". The orange button has a white label. Pillar colours are shades of
   the orange. Always name a pillar in words too.
-- **Type:** Switzer for everything, Geist Mono for buttons, Lora italic as a rare accent.
+- **Type:** Switzer for everything, Geist Mono for buttons.
 - **Surfaces:** flat beige blocks. No sticker icons, tilted cards or handwritten notes.
 - **Photos** of Winfrey are in colour for now. The home page portrait is a cut-out with a cream
   border on the `sunset-wash` gradient, the one place the site leaves the orange palette.

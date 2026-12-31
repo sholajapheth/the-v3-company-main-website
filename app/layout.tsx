@@ -1,6 +1,6 @@
 
 import type { Metadata, Viewport } from "next";
-import { Lora, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -8,14 +8,6 @@ const switzer = localFont({
   variable: "--font-switzer",
   src: "../public/fonts/Switzer-Variable.woff2",
   weight: "300 900",
-});
-
-const lora = Lora({
-  variable: "--font-lora",
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  preload: false,
 });
 
 const geistMono = Geist_Mono({
@@ -38,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${switzer.variable} ${lora.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${switzer.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
