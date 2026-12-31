@@ -16,11 +16,14 @@ const variants = {
   primary: "bg-accent text-(--on-accent)",
   /** Secondary actions: white on dark, near-black on light. */
   light: "bg-(--key) text-(--key-text)",
+  /** White on any background, for a quieter action on a tinted page. */
+  white: "bg-white text-neutral-900",
 };
 
 const edges = {
   primary: "[--edge:#a9481a]",
   light: "[--edge:var(--key-edge)]",
+  white: "[--edge:#cfc9c2]",
 };
 
 const sizes = {
