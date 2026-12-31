@@ -151,20 +151,20 @@ export default function HomePage() {
       </section>
 
       {/* A sentence the visitor finishes, which picks what is listed below it. Radios and :has(), no JavaScript. */}
-      <fieldset className={`group/need ${container} min-w-0 py-20 lg:py-32`}>
+      <fieldset className={`group/need ${container} min-w-0 pt-20 pb-8 sm:pb-20 lg:py-32`}>
         <legend className="sr-only">I&apos;m here for</legend>
         <NeedMotion initial="team">
         <p aria-hidden className="text-[clamp(2.5rem,13vw,4rem)] font-semibold leading-[0.9] tracking-[-0.05em] sm:text-7xl lg:text-8xl">I&apos;m here for</p>
-        <div className="mt-6 flex flex-col gap-2 sm:flex-row lg:mt-8">
+        <div className="mt-6 grid grid-cols-3 gap-2 sm:flex lg:mt-8">
           {needs.map((need, i) => (
-            <label key={need.id} className="group/pill relative cursor-pointer overflow-hidden rounded-xl bg-[#e8e6e1] text-lg font-semibold tracking-[-0.02em] text-muted transition-colors duration-200 hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent sm:text-2xl lg:text-3xl">
+            <label key={need.id} className="group/pill relative cursor-pointer overflow-hidden rounded-xl bg-[#e8e6e1] text-center text-base font-semibold tracking-[-0.02em] text-muted transition-colors duration-200 hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent sm:text-2xl lg:text-3xl">
               <input type="radio" name="need" value={need.id} id={`need-${need.id}`} defaultChecked={i === 0} className="sr-only" />
               {/*
                * On hover the words roll up and out of the button, and a copy rolls in
                * from below. Each fills the button, so its edges are what cut them off.
                */}
-              <span className={`block px-5 py-3 group-hover/pill:-translate-y-full sm:px-6 lg:px-8 lg:py-4 ${roll}`}>{need.words}</span>
-              <span aria-hidden className={`absolute inset-0 translate-y-full px-5 py-3 group-hover/pill:translate-y-0 sm:px-6 lg:px-8 lg:py-4 ${roll}`}>
+              <span className={`block px-2 py-3 group-hover/pill:-translate-y-full sm:px-6 lg:px-8 lg:py-4 ${roll}`}>{need.words}</span>
+              <span aria-hidden className={`absolute inset-0 translate-y-full px-2 py-3 group-hover/pill:translate-y-0 sm:px-6 lg:px-8 lg:py-4 ${roll}`}>
                 {need.words}
               </span>
             </label>
@@ -203,7 +203,7 @@ export default function HomePage() {
             {/* The button slides inside its own window, like a line of text. */}
             <div className="mt-8 overflow-clip pb-1">
               <div data-rise>
-                <ButtonLink href={need.action.href}>
+                <ButtonLink href={need.action.href} className="max-sm:w-full">
                   {need.action.label}
                 </ButtonLink>
               </div>
