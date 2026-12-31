@@ -259,63 +259,15 @@ body {
   }
 }
 
-/* Sits over whatever holds `anchor-name: --need`. Hidden where anchors are not supported. */
-@utility slide-marker {
-  display: none;
-
-  @supports (anchor-name: --need) {
-    display: block;
-    position: absolute;
-    position-anchor: --need;
-    top: anchor(top);
-    left: anchor(left);
-    width: anchor-size(width);
-    height: anchor-size(height);
-
-    @media (prefers-reduced-motion: no-preference) {
-      transition-property: top, left, width, height;
-      transition-duration: 0.5s;
-      transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-    }
-  }
-}
-
 /* The window each split line slides through, with room for descenders. */
 .need-line-mask {
   padding-bottom: 0.15em;
   margin-bottom: -0.15em;
 }
 
-/*
- * The arrow on a row, for a laptop with a mouse. It comes in along its own
- * diagonal from the bottom left, and leaves the same way towards the top right.
- * It never fades: the edges of its window cut it off. The outer box handles
- * leaving and the inner one arriving, so the arrow can return to its starting
- * place out of sight once it has gone.
- */
+/* On a laptop with a mouse, a row's arrow waits out of sight (see row-arrow.tsx). */
 @media (width >= 64rem) and (hover: hover) {
-  [data-arrow-row] .arrow-in {
-    visibility: hidden;
+  .row-arrow {
     translate: -100% 100%;
-    /* Hidden first, moved later: both at once can show it for a frame. */
-    transition: visibility 0s linear 0.45s, translate 0s linear 0.7s;
-  }
-  [data-arrow-row] .arrow-out {
-    translate: 100% -100%;
-    transition: translate 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  [data-arrow-row]:is(:hover, :focus-visible) .arrow-in {
-    visibility: visible;
-    translate: 0 0;
-    transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
-  }
-  [data-arrow-row]:is(:hover, :focus-visible) .arrow-out {
-    translate: 0 0;
-    transition: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-arrow-row] :is(.arrow-in, .arrow-out) {
-    transition: none !important;
   }
 }

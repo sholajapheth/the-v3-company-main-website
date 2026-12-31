@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow } from "@/components/site/arrow";
 import { VocalShape } from "@/components/site/headline-shapes";
 import { NeedMotion } from "@/components/site/need-motion";
+import { RowArrow } from "@/components/site/row-arrow";
 import { Story } from "@/components/site/story";
 import { ButtonLink } from "@/components/ui/button";
 import { signUpUrl } from "@/lib/app-url";
@@ -17,7 +17,10 @@ const makeRoom =
 
 // While one row is hovered or focused, the others step back.
 const dimOthers =
-  "[@media(hover:hover)]:[&:has(a:hover)>li:not(:has(a:hover))]:opacity-35 [&:has(a:focus-visible)>li:not(:has(a:focus-visible))]:opacity-35";
+  "[@media(hover:hover)]:[&:has(li:hover)>li:not(:hover)]:opacity-35 [&:has(a:focus-visible)>li:not(:has(a:focus-visible))]:opacity-35";
+
+// Eases away from rest and eases into place.
+const roll = "transition-[translate] duration-[450ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none";
 
 const needs = [
   {
@@ -55,7 +58,7 @@ const needs = [
 export default function HomePage() {
   return (
     <>
-      <section className={`${container} pt-8 text-center lg:pt-16`}>
+      <section className={`${container} pt-16 text-center lg:pt-28`}>
         {/* Ragged on purpose: the block is centred, its lines are left-aligned and the last one steps in. */}
         <h1 className="mx-auto w-fit text-left text-[clamp(2.5rem,11.6vw,5rem)] font-semibold leading-[0.82] tracking-[-0.05em] lg:text-[clamp(6rem,12vw,11rem)]">
           <span className="block">Better</span>
@@ -108,14 +111,18 @@ export default function HomePage() {
         <legend className="sr-only">I&apos;m here for</legend>
         <NeedMotion initial="team">
         <p aria-hidden className="text-[clamp(3rem,18.5vw,5rem)] font-semibold leading-[0.9] tracking-[-0.05em] sm:text-8xl lg:text-[9rem]">I&apos;m here for</p>
-        <div className="relative mt-6 flex flex-col gap-2 sm:flex-row lg:mt-8">
-          {/* The darker background is anchored to the chosen word and slides to it. */}
-          <span aria-hidden className="slide-marker pointer-events-none z-1 rounded-xl bg-[#e3d9cb]" />
+        <div className="mt-6 flex flex-col gap-2 sm:flex-row lg:mt-8">
           {needs.map((need, i) => (
-            <label key={need.id} className="cursor-pointer rounded-xl bg-[#f1ece4] px-6 py-4 text-3xl font-semibold tracking-[-0.03em] text-muted transition-colors duration-300 hover:text-foreground has-checked:bg-[#e3d9cb] has-checked:text-foreground has-checked:[anchor-name:--need] supports-[anchor-name:--a]:has-checked:bg-[#f1ece4] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent lg:px-10 lg:text-5xl">
+            <label key={need.id} className="group/pill relative cursor-pointer overflow-hidden rounded-xl bg-[#f1ece4] text-3xl font-semibold tracking-[-0.03em] text-muted transition-colors duration-200 hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent lg:text-5xl">
               <input type="radio" name="need" value={need.id} id={`need-${need.id}`} defaultChecked={i === 0} className="sr-only" />
-              {/* Above the sliding background. */}
-              <span className="relative z-2">{need.words}</span>
+              {/*
+               * On hover the words roll up and out of the button, and a copy rolls in
+               * from below. Each fills the button, so its edges are what cut them off.
+               */}
+              <span className={`block px-6 py-4 group-hover/pill:-translate-y-full lg:px-10 ${roll}`}>{need.words}</span>
+              <span aria-hidden className={`absolute inset-0 translate-y-full px-6 py-4 group-hover/pill:translate-y-0 lg:px-10 ${roll}`}>
+                {need.words}
+              </span>
             </label>
           ))}
         </div>
@@ -126,7 +133,7 @@ export default function HomePage() {
             <ul className={`mt-6 lg:mt-8 ${dimOthers}`}>
               {need.offers.map((offer) => (
                 <li key={offer.name} className="border-b border-border transition-opacity duration-500 ease-out group-data-leaving/panel:border-transparent">
-                  <Link data-arrow-row href={offer.href} className="group/row grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-1.5 py-6 lg:grid-cols-[1.4fr_12rem_1fr_1.25rem] lg:items-center lg:gap-x-8 lg:py-8">
+                  <Link href={offer.href} className="group/row grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-1.5 py-6 lg:grid-cols-[1.4fr_12rem_1fr_1.25rem] lg:items-center lg:gap-x-8 lg:py-8">
                     <span data-line className="col-start-1 text-2xl font-semibold leading-tight tracking-[-0.02em] lg:text-3xl">{offer.name}</span>
                     <span data-line className={`col-start-1 text-sm font-medium text-muted lg:col-start-2 ${makeRoom}`}>{offer.kind}</span>
                     <span data-line className={`col-start-1 font-medium lg:col-start-3 ${makeRoom}`}>{offer.body}</span>
@@ -135,11 +142,7 @@ export default function HomePage() {
                       {/* The window that cuts the arrow off as it comes and goes, on hover or when the rows change. */}
                       <span className="block overflow-hidden">
                         <span data-rise className="block">
-                          <span className="arrow-out block">
-                            <span className="arrow-in block">
-                              <Arrow className="block size-3.5 lg:size-5" />
-                            </span>
-                          </span>
+                          <RowArrow />
                         </span>
                       </span>
                     </span>
