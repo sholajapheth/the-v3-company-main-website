@@ -18,13 +18,6 @@ const lora = Lora({
   preload: false,
 });
 
-// Handwriting for the scrapbook parts (Patrick Hand, OFL, cut down to basic Latin).
-const patrickHand = localFont({
-  src: "../public/fonts/PatrickHand-subset.woff2",
-  variable: "--font-patrick-hand",
-  preload: false,
-});
-
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -39,13 +32,13 @@ export const metadata: Metadata = {
     "Communication training, coaching and speaking across what you say, how you sound and how you show up. Verbal. Vocal. Visual.",
 };
 
-export const viewport: Viewport = { themeColor: "#f4f1ed" };
+export const viewport: Viewport = { themeColor: "#fbf9f1" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${switzer.variable} ${lora.variable} ${patrickHand.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${switzer.variable} ${lora.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}

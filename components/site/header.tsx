@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { newTab } from "@/lib/app-url";
 import { Menu } from "./menu";
 import { NAV } from "./nav";
 
@@ -14,7 +15,7 @@ export function Header() {
         <ul className="flex gap-1">
           {NAV.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className="group relative block rounded-full px-4 py-2 font-medium">
+              <Link href={item.href} {...newTab(item.href)} className="group relative block rounded-full px-4 py-2 font-medium">
                 {/* A background of its own, which grows out from the middle of the link. */}
                 <span aria-hidden className="absolute inset-0 scale-0 rounded-full bg-foreground/5 transition-[scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-focus-visible:scale-100 motion-reduce:transition-none" />
                 <span className="relative">{item.label}</span>

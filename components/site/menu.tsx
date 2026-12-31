@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
+import { challengeUrl, newTab } from "@/lib/app-url";
 
 /*
  * The two bars of the hamburger. Opening, they meet in the middle and then turn
@@ -16,7 +17,7 @@ const bar = (open: boolean) =>
 // The same three needs as the home page's "I'm here for", so visitors pick by need.
 const GROUPS = [
   { need: "My team", links: [{ href: "/training", label: "Training" }] },
-  { need: "Myself", links: [{ href: "/challenge", label: "Challenge" }, { href: "/devotional", label: "Devotional" }] },
+  { need: "Myself", links: [{ href: challengeUrl, label: "Challenge" }, { href: "/devotional", label: "Devotional" }] },
   { need: "My event", links: [{ href: "/speaking", label: "Speaking" }] },
 ];
 const MORE = [
@@ -97,7 +98,7 @@ export function Menu() {
                   <ul className="mt-2">
                     {group.links.map((item) => (
                       <li key={item.href}>
-                        <Link href={item.href} onClick={close} className="block py-1.5 text-3xl font-semibold tracking-[-0.03em]">
+                        <Link href={item.href} {...newTab(item.href)} onClick={close} className="block py-1.5 text-3xl font-semibold tracking-[-0.03em]">
                           {item.label}
                         </Link>
                       </li>

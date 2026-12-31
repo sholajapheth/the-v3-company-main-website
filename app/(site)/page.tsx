@@ -5,7 +5,7 @@ import { NeedMotion } from "@/components/site/need-motion";
 import { RowArrow } from "@/components/site/row-arrow";
 import { Story } from "@/components/site/story";
 import { ButtonLink } from "@/components/ui/button";
-import { signUpUrl } from "@/lib/app-url";
+import { challengeUrl, newTab, signUpUrl } from "@/lib/app-url";
 
 const container = "mx-auto w-full max-w-[90rem] px-5 sm:px-10";
 
@@ -39,7 +39,7 @@ const needs = [
     words: "myself",
     detail: "Three minutes a day on how you speak, sound and show up.",
     offers: [
-      { name: "90-day challenge", kind: "Daily practice", body: "Short daily clips on words, voice and presence.", href: "/challenge" },
+      { name: "90-day challenge", kind: "Daily practice", body: "Short daily clips on words, voice and presence.", href: challengeUrl },
       { name: "V3 Devotional", kind: "Coming soon", body: "A daily guide that grows out of the challenge.", href: "/devotional" },
     ],
     action: { label: "Join the challenge", href: signUpUrl },
@@ -133,7 +133,7 @@ export default function HomePage() {
             <ul className={`mt-6 lg:mt-8 ${dimOthers}`}>
               {need.offers.map((offer) => (
                 <li key={offer.name} className="border-b border-border transition-opacity duration-500 ease-out group-data-leaving/panel:border-transparent">
-                  <Link href={offer.href} className="group/row grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-3 py-6 lg:grid-cols-[1.4fr_12rem_1fr_1.25rem] lg:items-center lg:gap-x-8 lg:py-8">
+                  <Link href={offer.href} {...newTab(offer.href)} className="group/row grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-3 py-6 lg:grid-cols-[1.4fr_12rem_1fr_1.25rem] lg:items-center lg:gap-x-8 lg:py-8">
                     <span data-line className="col-start-1 text-2xl font-semibold leading-tight tracking-[-0.02em] lg:text-3xl">{offer.name}</span>
                     {/* A phone runs the kind and the description on as one line under the name; a laptop gives each a column. */}
                     <span data-line className="col-span-2 text-sm font-medium lg:hidden">
