@@ -4,7 +4,7 @@ import { HeaderReveal } from "@/components/site/header-reveal";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
-    <div data-site data-theme="light" className="flex flex-1 flex-col bg-background">
+    <div data-site className="flex flex-1 flex-col bg-background">
       <HeaderReveal>
         <Header />
       </HeaderReveal>

@@ -1,57 +1,36 @@
 @import "tailwindcss";
 
 /* Token reference and usage rules: DESIGN.md */
-/* Base tokens. Company pages set their own colours further down. */
-:root,
+/* Token reference and usage rules: DESIGN.md. The footer is the one dark part. */
+:root {
+  color-scheme: light;
+  --background: #fbf9f1;
+  --foreground: #141414;
+  --muted: #615c58;
+  --accent: #e8620a;
+  --border: #e4ddd8;
+  /* The sound-wave mark. */
+  --vocal: #f6a469;
+  /* The secondary button. */
+  --key: #141414;
+  --key-text: #ffffff;
+  --key-edge: #000000;
+  --on-accent: #ffffff;
+}
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: #181818;
-  --surface: #222222;
-  --foreground: #f4f2ef;
-  --muted: #a8a5a0;
-  --accent: #e8702e;
-  --border: #383735;
-  /* Pillar tags only, never buttons. */
-  --verbal: #8ab8ff;
-  --vocal: #bfa3ff;
-  --visual: #6fd3b3;
-  /* The secondary button, the date badge, and text on orange. */
-  --key: #ffffff;
-  --key-text: #181818;
-  --key-edge: #a3a3a3;
-  --chip: #2e2e2e;
-  --on-accent: #181818;
-}
-
-/*
- * The root follows a light page so the scrollbar and overscroll match. The
- * `display: none` test skips a page that Next.js keeps hidden after navigating away.
- */
-[data-theme="light"],
-:root:has([data-theme="light"]:not([style*="display: none"])) {
-  color-scheme: light;
-  --background: #f4f1ed;
-  --surface: #f9f7f5;
-  --foreground: #1a1918;
-  --muted: #5f5c57;
-  --border: #d9d1c9;
-  --chip: #ffffff;
-}
-
-[data-theme] {
+  --foreground: #ffffff;
+  --muted: #ada7a3;
   color: var(--foreground);
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-border: var(--border);
-  --color-verbal: var(--verbal);
   --color-vocal: var(--vocal);
-  --color-visual: var(--visual);
   --font-sans: var(--font-switzer);
   --font-mono: var(--font-geist-mono);
 }
@@ -102,57 +81,21 @@ body {
   text-transform: uppercase;
 }
 
-/*
- * Company pages: everything under app/(site), marked with data-site. They keep
- * their own colours. The selectors are written to outrank the themes above.
- */
-:root:has([data-site]:not([style*="display: none"])),
-:root [data-site][data-theme="light"] {
-  --background: #fbf9f1;
-  --surface: #fdfcf7;
-  --foreground: #141414;
-  --muted: #615c58;
-  --accent: #e8620a;
-  --border: #e4ddd8;
-  /* Pillar tags only, never buttons. Always name the pillar in words too. */
-  --verbal: #fcd9c0;
-  --vocal: #f6a469;
-  --visual: #e8620a;
-  --key: #141414;
-  --key-text: #ffffff;
-  --key-edge: #000000;
-  --on-accent: #ffffff;
-}
-:root [data-site] [data-theme="dark"] {
-  --background: #141414;
-  --surface: #1f1f1f;
-  --foreground: #ffffff;
-  --muted: #ada7a3;
-  --accent: #e8620a;
-  --border: #37322f;
-  --key: #ffffff;
-  --key-text: #141414;
-  --key-edge: #a3a3a3;
-}
-
 /* The whole page fades to a soft grey while the home page's scene is on screen. */
 @property --background {
   syntax: "<color>";
   inherits: true;
   initial-value: #fbf9f1;
 }
-:root:has([data-site] [data-lit]),
-:root:has([data-site] [data-lit]) [data-site] {
+:root:has([data-site] [data-lit]) {
   --background: #f1f0ec;
 }
 /* White for the "I'm here for" section. Comes after the scene, so it wins where they meet. */
-:root:has([data-site] [data-white]),
-:root:has([data-site] [data-white]) [data-site] {
+:root:has([data-site] [data-white]) {
   --background: #ffffff;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root:has([data-site]:not([style*="display: none"])),
-  [data-site] {
+  :root {
     transition: --background 0.7s ease;
   }
 }

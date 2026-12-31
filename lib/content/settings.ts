@@ -4,6 +4,4 @@
  */
 export const settings = {
   email: "thev3fixer@gmail.com",
-  phone: "",
-  socials: [] as { label: string; href: string }[],
 };

@@ -260,7 +260,7 @@ export function Story() {
                     {/* The title opens out only on the active card (and on every card when nothing is pinned). */}
                     <span className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${active || !pinned ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                       <span className="overflow-hidden">
-                        <span className="block whitespace-nowrap pt-1 text-base font-semibold leading-tight tracking-[-0.02em] lg:pt-2 lg:text-2xl">{card.title}</span>
+                        <span className="block whitespace-nowrap pt-1 text-base font-bold leading-tight tracking-[-0.02em] lg:pt-2 lg:text-2xl">{card.title}</span>
                       </span>
                     </span>
                   </span>
@@ -275,7 +275,7 @@ export function Story() {
           <svg aria-hidden viewBox="0 0 32 24" className="mb-[min(1.25rem,2.5svh)] h-5 w-auto shrink-0 self-start fill-accent lg:mb-10 lg:h-10">
             <path d="M0 24V13C0 5.500 4 1 12 0v5C8 6 6 8.500 6 12h6v12zm20 0V13c0-7.500 4-12 12-13v5c-4 1-6 3.500-6 7h6v12z" />
           </svg>
-          <div className="relative grid w-full text-[min(9.2vw,2.75rem,4.2svh)] font-semibold leading-[1.08] tracking-[-0.04em] sm:text-[min(3.5rem,5.4svh)] lg:text-[min(4.5rem,7.2svh,5vw)]">
+          <div className="relative grid w-full text-[min(9.2vw,2.75rem,4.2svh)] font-bold leading-[1.08] tracking-[-0.04em] sm:text-[min(3.5rem,5.4svh)] lg:text-[min(4.5rem,7.2svh,5vw)]">
             <p data-ramble className={`${share} self-start max-w-[15ch] ${step !== null && step > 0 ? "max-lg:absolute max-lg:inset-x-0 max-lg:top-0" : ""} ${reached(1) ? "line-through decoration-accent decoration-[0.08em]" : ""} ${!pinned || step === 0 ? "opacity-100" : "opacity-0"}`}>
               Um, sorry about that, it’s actually the system, there’s nothing I could have done.
             </p>
@@ -293,7 +293,7 @@ export function Story() {
         <div data-glide className="mt-[clamp(0.25rem,calc(10svh-3.5rem),1.5rem)] grid content-center px-1 text-left lg:mt-0 lg:self-center lg:px-0">
           {STEPS.map((s, i) => (
             <div key={s.title} className={`${share} ${pinned ? "" : "mt-8"} ${show(!pinned || step === i)}`}>
-              <h2 className="text-balance text-xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-3xl lg:text-4xl">
+              <h2 className="text-balance text-xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-3xl lg:text-4xl">
                 {s.title} <span className="text-muted">{s.rest}</span>
               </h2>
               <ul className="mt-3 grid gap-1 lg:mt-6 lg:gap-2">
