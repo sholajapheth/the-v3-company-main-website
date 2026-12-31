@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { signInUrl } from "@/lib/app-url";
 import { NAV } from "./nav";
 
 /* No orange here: each page keeps it for its own main button. */
@@ -21,9 +20,6 @@ export function Header() {
           ))}
         </ul>
       </nav>
-      <Link href={signInUrl} className="hidden rounded-full border border-border px-4 py-2 font-medium hover:bg-foreground/5 lg:block">
-        Sign in
-      </Link>
     </header>
   );
 }

@@ -49,7 +49,7 @@ const SENTENCES = [
 ];
 
 /* Something you hear is a round pill; something you see is a squarer tag. */
-const BADGE = "inline-block whitespace-nowrap bg-[#e9e2ca] px-[0.85em] py-[0.5em] align-middle font-mono text-[clamp(0.75rem,0.3em,1.0625rem)] font-bold uppercase leading-none tracking-wide text-foreground";
+const BADGE = "inline-block whitespace-nowrap bg-[#fafaf8] px-[0.85em] py-[0.5em] align-middle font-mono text-[clamp(0.75rem,0.3em,1.0625rem)] font-bold uppercase leading-none tracking-wide text-foreground";
 
 /*
  * The improved reply at one level. The `ghost` is an unseen copy at the fullest
@@ -249,10 +249,10 @@ export function Story() {
                   onClick={() => goTo(i)}
                   disabled={!pinned}
                   aria-current={active ? "step" : undefined}
-                  className={`flex gap-2.5 rounded-xl px-4 py-[min(0.875rem,1.3svh)] text-left lg:gap-4 transition-colors duration-300 enabled:cursor-pointer lg:p-5 ${active ? "bg-[#e9e2ca] text-foreground" : "bg-[#f5f0df] text-muted enabled:hover:bg-[#f0ead6] enabled:hover:text-foreground"}`}
+                  className={`flex gap-2.5 rounded-xl px-4 py-[min(0.875rem,1.3svh)] text-left lg:gap-4 transition-colors duration-300 enabled:cursor-pointer lg:p-5 ${active ? "bg-accent text-white" : "bg-[#fafaf8] text-muted enabled:hover:bg-white enabled:hover:text-foreground"}`}
                 >
                   <span aria-hidden className={`w-[3px] shrink-0 lg:w-1 overflow-hidden rounded-full bg-current/20 ${pinned ? "" : "hidden"}`}>
-                    <span data-bar className="block h-full origin-top scale-y-0 bg-accent" />
+                    <span data-bar className={`block h-full origin-top scale-y-0 ${active ? "bg-white" : "bg-accent"}`} />
                   </span>
                   <span className="min-w-0">
                     <span className="label block text-[0.6875rem]! lg:text-xs!">{card.name}</span>
@@ -293,7 +293,7 @@ export function Story() {
               </h2>
               <ul className="mt-3 grid gap-1 lg:mt-6 lg:gap-2">
                 {s.tips.map((tip) => (
-                  <li key={tip} className="flex items-center rounded-lg bg-[#f5f0df] px-4 py-[min(0.625rem,1.1svh)] text-xs font-bold leading-tight sm:text-sm lg:px-4 lg:py-3 lg:text-base">
+                  <li key={tip} className="flex items-center rounded-lg bg-[#e8e6e1] px-4 py-[min(0.625rem,1.1svh)] text-xs font-bold leading-tight sm:text-sm lg:px-4 lg:py-3 lg:text-base">
                     {tip}
                   </li>
                 ))}

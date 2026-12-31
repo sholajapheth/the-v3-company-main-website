@@ -15,7 +15,21 @@ export function NeedMotion({ initial, children }: { initial: string; children: R
   const current = useRef(initial);
   const running = useRef<gsap.core.Timeline>(null);
 
+  const root = useRef<HTMLDivElement>(null);
   useEffect(() => () => void running.current?.progress(1), []);
+
+  // The page turns white once this section reaches up the screen (see globals.css).
+  useEffect(() => {
+    const element = root.current!;
+    const observer = new IntersectionObserver(([entry]) => element.toggleAttribute("data-white", entry.isIntersecting), {
+      rootMargin: "0px 0px -40% 0px",
+    });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      element.removeAttribute("data-white");
+    };
+  }, []);
 
   const change = (event: React.ChangeEvent<HTMLDivElement>) => {
     const root = event.currentTarget;
@@ -61,5 +75,9 @@ export function NeedMotion({ initial, children }: { initial: string; children: R
       .fromTo(box, { height: leaving.offsetHeight, overflow: "hidden" }, { height: coming.offsetHeight, duration: 0.8, ease: "power2.inOut" }, 0.1);
   };
 
-  return <div onChange={change}>{children}</div>;
+  return (
+    <div ref={root} onChange={change}>
+      {children}
+    </div>
+  );
 }

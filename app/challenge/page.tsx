@@ -261,10 +261,10 @@ export default function ChallengePage() {
         </ButtonLink>
       </section>
       <footer className="flex justify-center gap-6 px-5 pb-10 text-sm font-medium text-muted">
-        <Link href={privacyUrl} className="underline">
+        <Link href={privacyUrl} target="_blank" rel="noopener" className="underline">
           Privacy Policy
         </Link>
-        <Link href={termsUrl} className="underline">
+        <Link href={termsUrl} target="_blank" rel="noopener" className="underline">
           Terms of Service
         </Link>
       </footer>

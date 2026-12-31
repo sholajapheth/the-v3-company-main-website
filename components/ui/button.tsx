@@ -55,8 +55,11 @@ export function ButtonLink({
   className = "",
   ...style
 }: Style & { href: string; className?: string }) {
+  // A full web address is another app or site, so it opens in a new tab.
+  const elsewhere = /^https?:/.test(href) ? { target: "_blank", rel: "noopener" } : {};
+
   return (
-    <Link href={href} className={`${base} ${depths[style.size ?? "md"].room} ${className}`}>
+    <Link href={href} {...elsewhere} className={`${base} ${depths[style.size ?? "md"].room} ${className}`}>
       <Key {...style} />
     </Link>
   );

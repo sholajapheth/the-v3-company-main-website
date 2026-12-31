@@ -22,7 +22,7 @@ Then open the address that `pnpm dev` prints.
 
 | Variable | What it is |
 |---|---|
-| `NEXT_PUBLIC_APP_URL` | Address of the streaks app, without a trailing slash |
+| `NEXT_PUBLIC_CHALLENGE_APP_URL` | Address of the streaks app, without a trailing slash |
 
 The Start and Sign in buttons link to `/sign-up` and `/sign-in` at that address, and the footer
 links to `/privacy` and `/terms`. The example value
@@ -53,7 +53,7 @@ start the app first so that it takes port 3000.
 
 ## Deploying
 
-Set `NEXT_PUBLIC_APP_URL` in the hosting project before building. The value is fixed at build
+Set `NEXT_PUBLIC_CHALLENGE_APP_URL` in the hosting project before building. The value is fixed at build
 time, so rebuild after changing it. Without it, those buttons and links lead to missing pages.
 
 ## Design and copy

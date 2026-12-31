@@ -208,7 +208,7 @@ body {
   --key-edge: #a3a3a3;
 }
 
-/* The whole page fades to a warmer cream while the home page's scene is on screen. */
+/* The whole page fades to a soft grey while the home page's scene is on screen. */
 @property --background {
   syntax: "<color>";
   inherits: true;
@@ -216,7 +216,12 @@ body {
 }
 :root:has([data-site] [data-lit]),
 :root:has([data-site] [data-lit]) [data-site] {
-  --background: #fcf8e8;
+  --background: #f1f0ec;
+}
+/* White for the "I'm here for" section. Comes after the scene, so it wins where they meet. */
+:root:has([data-site] [data-white]),
+:root:has([data-site] [data-white]) [data-site] {
+  --background: #ffffff;
 }
 @media (prefers-reduced-motion: no-preference) {
   :root:has([data-site]:not([style*="display: none"])),

@@ -80,8 +80,8 @@ The readers are HR and learning leads, executives and busy professionals: less p
 challenge page, no less inventive. Its wrapper carries `data-site`, which sets these colours in
 `app/globals.css`.
 
-- **Colour:** orange `#E8620A`, black and cream `#FBF9F1`, warming to `#FCF8E8` while the home
-  page's scenario is on screen. The orange button has a white label. Pillar colours are shades of
+- **Colour:** orange `#E8620A`, black and cream `#FBF9F1`, cooling to `#F1F0EC` while the home
+  page's scenario is on screen, and white for "I'm here for". The orange button has a white label. Pillar colours are shades of
   the orange. Always name a pillar in words too.
 - **Type:** Switzer for everything, Geist Mono for buttons, Lora italic as a rare accent.
 - **Surfaces:** flat beige blocks. No sticker icons, tilted cards or handwritten notes.
