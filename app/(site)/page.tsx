@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Faqs } from "@/components/site/faqs";
 import { VocalShape } from "@/components/site/headline-shapes";
 import { NeedMotion } from "@/components/site/need-motion";
 import { RowArrow } from "@/components/site/row-arrow";
 import { Story } from "@/components/site/story";
 import { ButtonLink } from "@/components/ui/button";
 import { challengeUrl, newTab, signUpUrl } from "@/lib/app-url";
+import { settings } from "@/lib/content/settings";
 
 const container = "mx-auto w-full max-w-[90rem] px-5 sm:px-10";
 
@@ -52,6 +54,48 @@ const needs = [
     offers: [{ name: "Speaking", kind: "Events", body: "Keynotes, seminars, facilitation and moderation.", href: "/speaking" }],
     action: { label: "Book Winfrey", href: "/speaking" },
     shown: "group-has-[#need-event:checked]/need:block",
+  },
+];
+
+const devotionalMail = `mailto:${settings.email}?subject=${encodeURIComponent("Tell me when V3 Devotional pre-orders open")}`;
+const answerLink = "mt-2 inline-block py-1 text-foreground underline";
+
+// Only what V3 has already told us: nothing on prices, lengths, group sizes or places until it does.
+const faqs = [
+  { question: "What are the three Vs?", answer: "Verbal is what you say, Vocal is how you sound and Visual is how you show up." },
+  { question: "Who is the training for?", answer: "Teams, leaders and professionals, including staff whose words shape how customers see you." },
+  {
+    question: "Which programmes do you run for teams?",
+    answer:
+      "Customer-Facing Excellence, a corporate programme for customer-facing staff, and the Communications Workshop for teams and groups, where you find the gaps, practise the techniques and build better habits.",
+  },
+  {
+    question: "How do you work with a team?",
+    answer:
+      "In six steps: understand your goals, assess where people are, design the programme, practise, evaluate against what was agreed, and reinforce it with follow-up.",
+  },
+  { question: "Can Winfrey speak at our event?", answer: "Yes, for keynotes and seminars, and to facilitate or moderate." },
+  {
+    question: "What is the 90-day challenge?",
+    answer: (
+      <>
+        <p>Daily practice in how you speak, sound and show up, with short clips on words, voice and presence.</p>
+        <Link href={challengeUrl} {...newTab(challengeUrl)} className={answerLink}>
+          Go to the challenge
+        </Link>
+      </>
+    ),
+  },
+  {
+    question: "When is the devotional out?",
+    answer: (
+      <>
+        <p>There is no date yet. It is a daily guide that grows out of the challenge.</p>
+        <a href={devotionalMail} className={answerLink}>
+          Tell me when it opens
+        </a>
+      </>
+    ),
   },
 ];
 
@@ -110,17 +154,17 @@ export default function HomePage() {
       <fieldset className={`group/need ${container} min-w-0 py-20 lg:py-32`}>
         <legend className="sr-only">I&apos;m here for</legend>
         <NeedMotion initial="team">
-        <p aria-hidden className="text-[clamp(3rem,18.5vw,5rem)] font-semibold leading-[0.9] tracking-[-0.05em] sm:text-8xl lg:text-[9rem]">I&apos;m here for</p>
+        <p aria-hidden className="text-[clamp(2.5rem,13vw,4rem)] font-semibold leading-[0.9] tracking-[-0.05em] sm:text-7xl lg:text-8xl">I&apos;m here for</p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row lg:mt-8">
           {needs.map((need, i) => (
-            <label key={need.id} className="group/pill relative cursor-pointer overflow-hidden rounded-xl bg-[#e8e6e1] text-xl font-semibold tracking-[-0.03em] text-muted transition-colors duration-200 hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent sm:text-3xl lg:text-5xl">
+            <label key={need.id} className="group/pill relative cursor-pointer overflow-hidden rounded-xl bg-[#e8e6e1] text-lg font-semibold tracking-[-0.02em] text-muted transition-colors duration-200 hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent sm:text-2xl lg:text-3xl">
               <input type="radio" name="need" value={need.id} id={`need-${need.id}`} defaultChecked={i === 0} className="sr-only" />
               {/*
                * On hover the words roll up and out of the button, and a copy rolls in
                * from below. Each fills the button, so its edges are what cut them off.
                */}
-              <span className={`block px-5 py-3 group-hover/pill:-translate-y-full sm:px-6 sm:py-4 lg:px-10 ${roll}`}>{need.words}</span>
-              <span aria-hidden className={`absolute inset-0 translate-y-full px-5 py-3 group-hover/pill:translate-y-0 sm:px-6 sm:py-4 lg:px-10 ${roll}`}>
+              <span className={`block px-5 py-3 group-hover/pill:-translate-y-full sm:px-6 lg:px-8 lg:py-4 ${roll}`}>{need.words}</span>
+              <span aria-hidden className={`absolute inset-0 translate-y-full px-5 py-3 group-hover/pill:translate-y-0 sm:px-6 lg:px-8 lg:py-4 ${roll}`}>
                 {need.words}
               </span>
             </label>
@@ -169,6 +213,43 @@ export default function HomePage() {
         </div>
         </NeedMotion>
       </fieldset>
+
+      {/* The devotional has no price or date yet, so it only asks who wants to hear. An email until there is a form. */}
+      <section aria-labelledby="devotional" className={`${container} pt-8 lg:pt-12`}>
+        <div className="corner-wash relative overflow-hidden rounded-2xl px-6 py-12 lg:p-20">
+          <div className="relative">
+            <p className="inline-block rounded-full bg-[#fafaf8] px-3 py-1 text-sm font-medium">Coming soon</p>
+            <h2 id="devotional" className="mt-6 text-[clamp(2.5rem,13vw,4rem)] font-semibold leading-[0.9] tracking-[-0.05em] sm:text-7xl lg:text-8xl">
+              V3 Devotional
+            </h2>
+            <div className="mt-8 flex flex-col gap-8 lg:mt-14 lg:flex-row lg:items-end lg:justify-between">
+              <p className="max-w-md text-lg font-medium lg:text-2xl">
+                A daily guide that grows out of the <span className="whitespace-nowrap">90-day</span> challenge.
+              </p>
+              <ButtonLink href={devotionalMail} variant="light" className="max-sm:w-full max-sm:*:px-3">
+                Tell me when it opens
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="questions" className={`${container} grid gap-8 pt-28 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:pt-48`}>
+        <h2 id="questions" className="text-[clamp(2.5rem,13vw,4rem)] font-semibold leading-[0.9] tracking-[-0.05em] sm:text-7xl lg:text-8xl">
+          Questions
+        </h2>
+        <Faqs items={faqs} />
+      </section>
+
+      {/* The way out of the page: the hero's offer once more. */}
+      <section aria-labelledby="close" className={`${container} py-28 text-center lg:py-48`}>
+        <h2 id="close" className="mx-auto max-w-[9em] text-balance text-[clamp(3rem,14vw,5rem)] font-semibold leading-[0.9] tracking-[-0.05em] sm:text-8xl lg:text-[9rem]">
+          Help your team be <span className="whitespace-nowrap"><VocalShape /> heard.</span>
+        </h2>
+        <ButtonLink href="/training" className="mt-10 lg:mt-14">
+          Train your team
+        </ButtonLink>
+      </section>
     </>
   );
 }

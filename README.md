@@ -23,7 +23,8 @@ Then open the address that `pnpm dev` prints.
 |---|---|
 | `NEXT_PUBLIC_CHALLENGE_APP_URL` | Address of the challenge app, without a trailing slash |
 
-Challenge links go to that address, and "Join the challenge" goes to `/sign-up` there. `/challenge`
+Challenge links go to that address, and "Join the challenge" goes to `/sign-up` there. The footer links to
+`/privacy` and `/terms` there. `/challenge`
 on this site redirects to it.
 
 ## Scripts

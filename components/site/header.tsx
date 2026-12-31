@@ -9,7 +9,7 @@ export function Header() {
   return (
     <header className="mx-auto flex h-16 w-full max-w-[90rem] items-center justify-between gap-4 px-5 sm:px-10 lg:h-24">
       <Link href="/" className="relative z-10 flex min-h-11 items-center">
-        <Image src="/brand/logo-full.png" alt="The V3 Company, home" width={480} height={244} preload className="h-9 w-auto lg:h-12" />
+        <Image src="/brand/logo-full.png" alt="The V3 Company, home" width={480} height={244} preload sizes="96px" className="h-9 w-auto lg:h-12" />
       </Link>
       <nav aria-label="Main" className="hidden lg:block">
         <ul className="flex gap-1">

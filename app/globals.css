@@ -178,6 +178,25 @@ body {
   }
 }
 
+/*
+ * A grey card with orange rising out of its bottom right corner, under the same
+ * speckle as above. The parent must be `relative` and its content too.
+ */
+@utility corner-wash {
+  background:
+    radial-gradient(120% 110% at 100% 100%, #e8620a 0%, #f28a1e 25%, rgb(246 164 105 / 0.55) 48%, transparent 72%),
+    #e8e6e1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.45;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.98 0 0 0 0 0.92 5 0 0 0 -2.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
 /* The window each split line slides through, with room for descenders. */
 .need-line-mask {
   padding-bottom: 0.15em;
