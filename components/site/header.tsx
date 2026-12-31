@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ButtonLink } from "@/components/ui/button";
 import { newTab } from "@/lib/app-url";
 import { Menu } from "./menu";
 import { NAV } from "./nav";
@@ -7,8 +8,8 @@ import { NAV } from "./nav";
 /* No orange here: each page keeps it for its own main button. */
 export function Header() {
   return (
-    <header className="mx-auto flex h-16 w-full max-w-[90rem] items-center justify-between gap-4 px-5 sm:px-10 lg:h-24">
-      <Link href="/" className="relative z-10 flex min-h-11 items-center">
+    <header className="mx-auto flex h-16 w-full max-w-[90rem] items-center justify-between gap-4 px-5 sm:px-10 lg:grid lg:h-24 lg:grid-cols-[1fr_auto_1fr]">
+      <Link href="/" className="relative z-10 flex min-h-11 items-center lg:justify-self-start">
         <Image src="/brand/logo-full.png" alt="The V3 Company, home" width={480} height={244} preload sizes="96px" className="h-9 w-auto lg:h-12" />
       </Link>
       <nav aria-label="Main" className="hidden lg:block">
@@ -24,6 +25,11 @@ export function Header() {
           ))}
         </ul>
       </nav>
+      <div className="hidden lg:block lg:justify-self-end">
+        <ButtonLink href="/contact" variant="light" size="sm">
+          Contact us
+        </ButtonLink>
+      </div>
       <Menu />
     </header>
   );
