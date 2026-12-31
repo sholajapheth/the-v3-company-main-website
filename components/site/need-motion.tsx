@@ -51,6 +51,8 @@ export function NeedMotion({ initial, children }: { initial: string; children: R
     const parts = (panel: HTMLElement) =>
       Array.from(panel.querySelectorAll<HTMLElement>("[data-line], [data-rise]")).flatMap((element) => {
         if (element.hasAttribute("data-rise")) return [element];
+        // Some lines are only for one screen size; leave out those not on show.
+        if (!element.getClientRects().length) return [];
         const split = SplitText.create(element, { type: "lines", mask: "lines", linesClass: "need-line" });
         splits.push(split);
         return split.lines as HTMLElement[];

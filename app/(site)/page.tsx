@@ -133,11 +133,17 @@ export default function HomePage() {
             <ul className={`mt-6 lg:mt-8 ${dimOthers}`}>
               {need.offers.map((offer) => (
                 <li key={offer.name} className="border-b border-border transition-opacity duration-500 ease-out group-data-leaving/panel:border-transparent">
-                  <Link href={offer.href} className="group/row grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-1.5 py-6 lg:grid-cols-[1.4fr_12rem_1fr_1.25rem] lg:items-center lg:gap-x-8 lg:py-8">
+                  <Link href={offer.href} className="group/row grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-3 py-6 lg:grid-cols-[1.4fr_12rem_1fr_1.25rem] lg:items-center lg:gap-x-8 lg:py-8">
                     <span data-line className="col-start-1 text-2xl font-semibold leading-tight tracking-[-0.02em] lg:text-3xl">{offer.name}</span>
-                    <span data-line className={`col-start-1 text-sm font-medium text-muted lg:col-start-2 ${makeRoom}`}>{offer.kind}</span>
-                    <span data-line className={`col-start-1 font-medium lg:col-start-3 ${makeRoom}`}>{offer.body}</span>
-                    <span aria-hidden className="col-start-2 row-span-3 row-start-1 self-center text-foreground lg:col-start-4 lg:row-span-1 lg:justify-self-end">
+                    {/* A phone runs the kind and the description on as one line under the name; a laptop gives each a column. */}
+                    <span data-line className="col-span-2 text-sm font-medium lg:hidden">
+                      <span className="text-muted">{offer.kind}</span>
+                      <span aria-hidden className="px-2">•</span>
+                      {offer.body}
+                    </span>
+                    <span data-line className={`text-sm font-medium text-muted max-lg:hidden lg:col-start-2 ${makeRoom}`}>{offer.kind}</span>
+                    <span data-line className={`font-medium max-lg:hidden lg:col-start-3 ${makeRoom}`}>{offer.body}</span>
+                    <span aria-hidden className="col-start-2 row-start-1 mt-2 self-start text-foreground lg:col-start-4 lg:mt-0 lg:self-center lg:justify-self-end">
                       {/* One box brings the arrow in, the other takes it out (see globals.css). */}
                       {/* The window that cuts the arrow off as it comes and goes, on hover or when the rows change. */}
                       <span className="block overflow-hidden">

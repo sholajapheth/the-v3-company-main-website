@@ -237,7 +237,7 @@ export function Story() {
   return (
     <div ref={root} className={`relative ${pinned ? "h-[460svh]" : ""}`}>
       <div
-        className={`mx-auto grid w-full max-w-[90rem] content-start gap-4 px-3 pt-3 lg:content-center lg:pt-0 sm:px-5 lg:grid-cols-[18rem_minmax(0,1fr)_17rem] lg:items-start lg:gap-8 lg:px-8 ${pinned ? "sticky top-0 h-svh overflow-hidden" : ""}`}
+        className={`mx-auto grid w-full max-w-[90rem] content-start gap-4 px-3 pt-[min(2rem,4svh)] lg:content-center lg:pt-0 sm:px-5 lg:grid-cols-[18rem_minmax(0,1fr)_17rem] lg:items-start lg:gap-8 lg:px-8 ${pinned ? "sticky top-0 h-svh overflow-hidden" : ""}`}
       >
         <ol className="flex min-h-[calc(6.25rem+8*min(0.875rem,1.3svh))] flex-col gap-1 mb-[clamp(0.75rem,calc(20svh-7.25rem),1.5rem)] lg:mb-0 lg:min-h-0 lg:gap-2">
           {CARDS.map((card, i) => {
